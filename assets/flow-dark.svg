@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="ft fd">
+<title id="ft">blog-auto 작동 흐름</title>
+<desc id="fd">학습, 쓰기, 점검은 Claude가 하고 발행은 사용자가 한다</desc>
+<rect width="1280" height="360" fill="#09090B"/>
+<text x="80" y="44" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" letter-spacing="2" fill="#A1A1AA">HOW IT WORKS</text>
+<text x="1200" y="44" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" fill="#A1A1AA">Claude 01–03 · 사용자 04</text>
+<rect x="80" y="72" width="256" height="240" fill="#18181B" stroke="#27272A" />
+<text x="104" y="116" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16" fill="#F472B6">01</text>
+<text x="104" y="160" font-family="'Libre Bodoni','Bodoni 72',Didot,'Noto Serif KR','Nanum Myeongjo',Georgia,serif" font-size="38" font-weight="700" fill="#FAFAFA">학습</text>
+<line x1="104" y1="178" x2="312" y2="178" stroke="#27272A"/>
+<text x="104" y="210" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="16" fill="#D4D4D8">내 글 3~10편 붙여넣기</text>
+<text x="104" y="236" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="16" fill="#D4D4D8">learn.py: 어미·이모티콘·</text>
+<text x="104" y="262" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="16" fill="#D4D4D8">반복 문구·사진 위치</text>
+<text x="104" y="288" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="16" fill="#FAFAFA">→ voice.md + 종류별 템플릿</text>
+<path d="M342 192 l20 0 m-7 -6 l7 6 l-7 6" fill="none" stroke="#A1A1AA" stroke-width="2"/>
+<rect x="368" y="72" width="256" height="240" fill="#18181B" stroke="#27272A" />
+<text x="392" y="116" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16" fill="#F472B6">02</text>
+<text x="392" y="160" font-family="'Libre Bodoni','Bodoni 72',Didot,'Noto Serif KR','Nanum Myeongjo',Georgia,serif" font-size="38" font-weight="700" fill="#FAFAFA">쓰기</text>
+<line x1="392" y1="178" x2="600" y2="178" stroke="#27272A"/>
+<text x="392" y="210" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="16" fill="#D4D4D8">/blog-auto + 쓸 글</text>
+<text x="392" y="236" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="16" fill="#D4D4D8">템플릿 순서 + 고정 문구</text>
+<text x="392" y="262" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="16" fill="#D4D4D8">모르는 값은 {{빈칸}}</text>
+<text x="392" y="288" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="16" fill="#FAFAFA">→ 초안 + [사진] 자리</text>
+<path d="M630 192 l20 0 m-7 -6 l7 6 l-7 6" fill="none" stroke="#A1A1AA" stroke-width="2"/>
+<rect x="656" y="72" width="256" height="240" fill="#18181B" stroke="#27272A" />
+<text x="680" y="116" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16" fill="#F472B6">03</text>
+<text x="680" y="160" font-family="'Libre Bodoni','Bodoni 72',Didot,'Noto Serif KR','Nanum Myeongjo',Georgia,serif" font-size="38" font-weight="700" fill="#FAFAFA">점검</text>
+<line x1="680" y1="178" x2="888" y2="178" stroke="#27272A"/>
+<text x="680" y="210" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="16" fill="#D4D4D8">check.py: 말투 점수</text>
+<text x="680" y="236" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="16" fill="#D4D4D8">AI 상투어·협찬 표시·빈칸</text>
+<text x="680" y="262" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="16" fill="#D4D4D8">80점 미만이면 고쳐서 다시</text>
+<text x="680" y="288" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="16" fill="#FAFAFA">→ 사진 체크리스트</text>
+<path d="M918 192 l20 0 m-7 -6 l7 6 l-7 6" fill="none" stroke="#A1A1AA" stroke-width="2"/>
+<rect x="944" y="72" width="256" height="240" fill="#18181B" stroke="#F472B6" stroke-dasharray="6 4"/>
+<text x="968" y="116" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16" fill="#F472B6">04</text>
+<text x="968" y="160" font-family="'Libre Bodoni','Bodoni 72',Didot,'Noto Serif KR','Nanum Myeongjo',Georgia,serif" font-size="38" font-weight="700" fill="#FAFAFA">발행</text>
+<line x1="968" y1="178" x2="1176" y2="178" stroke="#27272A"/>
+<text x="968" y="210" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="16" fill="#D4D4D8">에디터에 붙여넣기</text>
+<text x="968" y="236" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="16" fill="#D4D4D8">[사진] 자리에 사진 넣기</text>
+<text x="968" y="262" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="16" fill="#D4D4D8">소제목 서식 정리</text>
+<text x="968" y="288" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="16" fill="#FAFAFA">→ 직접 발행</text>
+</svg>

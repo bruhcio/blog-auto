@@ -1,0 +1,7 @@
+{
+  "name": "blog-auto",
+  "owner": { "name": "Jinho Yoon", "url": "https://github.com/bruhcio" },
+  "plugins": [
+    { "name": "blog-auto", "source": "./", "description": "내 말투로 블로그 글 쓰기", "version": "0.1.0" }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "blog-auto",
+  "description": "내가 쓴 블로그 글로 말투와 글 구조를 학습하고, 같은 말투로 새 글을 쓰는 스킬. 사진 자리, 종류별 템플릿, 말투 점검 포함.",
+  "version": "0.1.0",
+  "author": { "name": "Jinho Yoon", "url": "https://github.com/bruhcio" },
+  "repository": "https://github.com/bruhcio/blog-auto",
+  "license": "MIT",
+  "keywords": ["blog", "naver", "korean", "writing", "voice", "style"]
+}
