@@ -13,7 +13,8 @@
 </p>
 
 <p align="center"><b>내가 쓴 블로그 글 몇 편을 주면 말투와 글 구조를 배우고, 그 말투로 새 글을 쓰는 Claude 스킬.</b><br>
-사진 들어갈 자리까지 표시해 주고, 발행 전에 "이게 내 말투가 맞나"를 숫자로 점검한다.</p>
+사진 들어갈 자리까지 표시해 주고, 발행 전에 "이게 내 말투가 맞나"를 숫자로 점검한다.<br>
+키워드 고르기, 주간 계획, 이웃 댓글, 블로그 홈 점검 같은 네이버 블로그 운영 스킬 9개도 같이 들어 있다.</p>
 
 ---
 
@@ -45,23 +46,40 @@
 
 ```bash
 git clone https://github.com/bruhcio/blog-auto.git
+
+# 전부 (blog-auto + nb 스킬 9개)
+cp -r blog-auto/skills/* ~/.claude/skills/
+
+# blog-auto만
 cp -r blog-auto/skills/blog-auto ~/.claude/skills/
+
+# 골라서 (예: 키워드와 발행 전 점검만 추가)
+cp -r blog-auto/skills/nb-keyword blog-auto/skills/nb-post ~/.claude/skills/
 ```
 
 Windows PowerShell:
 
 ```powershell
 git clone https://github.com/bruhcio/blog-auto.git
-Copy-Item -Recurse blog-auto\skills\blog-auto "$HOME\.claude\skills\"
+Copy-Item -Recurse blog-auto\skills\* "$HOME\.claude\skills\"          # 전부
+Copy-Item -Recurse blog-auto\skills\blog-auto "$HOME\.claude\skills\"   # blog-auto만
+```
+
+Claude Code 플러그인으로 한 번에 넣을 수도 있다:
+
+```
+/plugin marketplace add bruhcio/blog-auto
+/plugin install blog-auto
 ```
 
 **Claude 앱 (웹 · 데스크톱 · 모바일)**
 
-`skills/blog-auto` 폴더를 zip으로 묶어서 사용자 정의 > 스킬 > "+" > 스킬 업로드로 올린다.
-zip 안 맨 위에 `blog-auto/` 폴더가 있어야 한다. 코드 실행이 켜져 있어야 스크립트가 돈다.
+스킬 폴더 하나를 zip 하나로 묶어서 사용자 정의 > 스킬 > "+" > 스킬 업로드로 올린다.
+zip 안 맨 위에 `blog-auto/`(또는 `nb-post/` 등) 폴더가 있어야 한다. 코드 실행이 켜져 있어야
+스크립트가 돈다. 올린 스킬은 같은 계정의 모바일 앱에서도 쓸 수 있다.
 
 ```bash
-cd blog-auto/skills && zip -r ../../blog-auto.zip blog-auto
+cd blog-auto/skills && for d in *; do zip -r ../../$d.zip $d; done
 ```
 
 ### 2. 학습 (처음 한 번)
@@ -94,6 +112,8 @@ Claude가 학습 결과를 보여 주고, 테스트 단락을 하나 써서 "이
 | `/blog-auto 사진` | 올린 사진을 글의 사진 자리에 번호로 짝짓기 |
 | `/blog-auto 점검` | 초안이 내 말투와 닮았는지 점수 |
 | `/blog-auto 내보내기` | 학습 결과를 내 전용 스킬 파일로 묶기 (Claude 앱용) |
+
+nb 스킬은 `/nb-post`, `/nb-keyword`처럼 이름으로 부르거나, "키워드 뭐 쓰지", "블로그 점검해줘"처럼 말하면 된다.
 
 ## 학습하면 나오는 것
 
@@ -146,22 +166,84 @@ $ python3 scripts/check.py draft-mine.md --profile report.json --category 리뷰
 
 상투어 목록은 **내 원글에 없던 것만** 짚는다. 평소에 "또한"을 쓰는 사람이면 걸리지 않는다.
 
+## 네이버 블로그 운영 스킬 (nb-*)
+
+blog-auto가 **내 말투로 쓰는 일**을 맡는다면, nb 스킬들은 **블로그를 굴리는 일**을 맡는다.
+따로 써도 되고, blog-auto로 학습한 프로필이 있으면 그 말투와 템플릿을 그대로 따라 쓴다.
+
+| 스킬 | 하는 일 | 실제로 돌아가는 도구 |
+| --- | --- | --- |
+| `nb-keyword` | 검색광고 키워드도구 표로 키워드 후보 순위. 검색 의도와 글 각도 정리 | `keyword.py` — 월간 검색수, 모바일 비중, 검색수 ÷ 문서 수(기회 비율) |
+| `nb-post` | 키워드 하나로 글 한 편. 제목 후보 채점, 발행 전 점검 | `titlescore.py` — 제목 6항목 채점 / `postlint.py` — 키워드 위치·반복, 문단 길이, 사진 간격, 협찬 표시, 해시태그 |
+| `nb-review` | 맛집·제품·숙소·체험단 후기. 협찬 표시 규칙 | (nb-post의 `postlint.py --sponsored`) |
+| `nb-human` | 한국어 AI 문체 정리. 번역투·상투어 표시, 줄표·보이지 않는 문자 제거 | `humanize.py` / `detect.py` — 다섯 기준 채점 |
+| `nb-plan` | 한 주 발행 계획과 소통할 이웃 | |
+| `nb-neighbor` | 남의 글 댓글, 내 글 답글, 서로이웃 신청 메시지 | |
+| `nb-profile` | 블로그 홈 12개 항목 100점 점검, 깎인 곳부터 고친 안 | `rubric.json` |
+| `nb-repurpose` | 영상·인스타·노트 → 블로그 글 여러 편, 블로그 → 인스타 | |
+| `nb-audit` | 지난 글 조회수·체류시간 분석, 다음 4주에 쓸 것 | `audit.py` — 내 블로그 중앙값 대비 배수, 일평균, 체류시간 |
+
+### 이렇게 이어진다
+
+```
+nb-keyword ─┐                        ┌─ nb-post (제목 채점, 발행 전 점검)
+nb-plan ────┼─→ /blog-auto 쓰기 ─→ check.py ─┤
+            │   (내 말투 + 내 템플릿)         └─ nb-review (협찬 표시)
+            │
+nb-audit ←──┴── 발행 후 지난 글 분석 → 다음 계획·다음 학습에 반영
+```
+
+스킬끼리 주고받는 파일은 Claude Code에서 프로필 폴더 하나에 모인다:
+
+| 파일 (`~/.claude/blog-auto/<블로그>/`) | 쓰는 스킬 | 읽는 스킬 |
+| --- | --- | --- |
+| `voice.md`, `templates/`, `report.json` | blog-auto (학습) | blog-auto, nb 스킬 전부 |
+| `keywords.md` | nb-keyword | blog-auto, nb-post, nb-plan |
+| `plan.md` | nb-plan | blog-auto, nb-post |
+| `log.md` | nb-post, nb-audit | nb-plan |
+
+blog-auto 없이 nb 스킬만 쓸 때는 `templates/voice-manual.md`를 프로필 폴더에 `voice.md`로 복사해
+직접 채우면 된다.
+
+### 도구 예시
+
+```
+$ python3 skills/nb-post/titlescore.py titles.txt --keyword "성수 카페"
+
+-> 100.0 좋음  성수 카페 아인슈페너 6,500원, 토요일 웨이팅 40분 후기
+    71.5 보통  성수 카페 추천
+          가장 약한 항목: 구체성 (0)
+          - 짧다(6자). 무엇을 알려 주는 글인지 한 덩어리 더 붙일 수 있다
+    41.2 약함  오늘 다녀온 카페 이야기
+          - 키워드 일부만 있다
+
+$ python3 skills/nb-post/postlint.py post.md --keyword "성수 카페"
+
+  FAIL '소정의 수수료를 받을 수 있음' 같은 조건부 표현이 있다. 공정위 지침상 명확한 표시로 보지 않는다
+  WARN 사진 자리가 하나도 없다
+  OK   제목에 키워드가 있다
+```
+
 ## 파일 구조
 
 ```
-skills/blog-auto/
-├── SKILL.md                      Claude가 따르는 순서
-├── scripts/
-│   ├── naverclean.py             네이버 복사본 정리 (사진·인용구·링크 카드 복원)
-│   ├── learn.py                  말투·구조 통계 → report.md / report.json
-│   └── check.py                  초안 vs 프로필 점수
-├── templates/                    학습 전 기본 골격
-│   ├── review.md                 물건 리뷰
-│   ├── story.md                  경험 후기 (면접, 대외활동, 여행)
-│   └── info.md                   정보·방법 글
-└── references/
-    ├── voice-template.md         voice.md 형식
-    └── personal-skill-template.md  내보내기용 개인 스킬 형식
+skills/
+├── blog-auto/                    말투 학습 + 쓰기 (메인)
+│   ├── SKILL.md
+│   ├── scripts/
+│   │   ├── naverclean.py         네이버 복사본 정리 (사진·인용구·링크 카드 복원)
+│   │   ├── learn.py              말투·구조 통계 → report.md / report.json
+│   │   └── check.py              초안 vs 프로필 점수
+│   ├── templates/                학습 전 기본 골격 (review, story, info)
+│   └── references/               voice.md 형식, 개인 스킬 내보내기 형식
+├── nb-keyword/   keyword.py
+├── nb-post/      titlescore.py, postlint.py
+├── nb-human/     humanize.py, detect.py, slop.json
+├── nb-audit/     audit.py
+├── nb-profile/   rubric.json
+└── nb-review/ nb-plan/ nb-neighbor/ nb-repurpose/   (지시문만)
+templates/voice-manual.md         nb 스킬만 쓸 때 직접 채우는 말투 질문지
+examples/                         README 예시에 쓴 가상 글
 ```
 
 학습한 프로필은 Claude Code에서 `~/.claude/blog-auto/<블로그 이름>/`에 저장된다.
@@ -193,12 +275,19 @@ Claude 앱은 대화가 끝나면 파일이 남지 않으니 `/blog-auto 내보�
   글은 제목 또는 첫 부분에 표시하도록 하고, "소정의 수수료를 받을 수 있음" 같은 조건부
   문구는 점검에서 걸러낸다
 - **점수는 규칙 점수다.** 외부 AI 탐지기 결과가 아니고, 사람이 읽어 보는 걸 대신하지 않는다
-- 스크립트는 파이썬 표준 라이브러리만 쓰고 네트워크를 쓰지 않는다
+- **네이버 공식 기준이 아닌 것은 아니라고 말한다.** 제목 점수, 글 길이·사진 간격 경고, 블로그 홈
+  점검표는 모바일 독자를 기준으로 잡은 경험칙이다. 상위 노출을 보장하지 않는다
+- 스크립트는 파이썬 표준 라이브러리만 쓰고 네트워크를 쓰지 않는다 (`keyword.py`의 xlsx 읽기만
+  openpyxl이 있을 때 쓴다)
 
-## 같이 쓰면 좋은 것
+## 만든 계기
 
-- [naver-blog-agent-skill](https://github.com/bruhcio/naver-blog-agent-skill) — 키워드 고르기,
-  발행 전 점검(postlint), 블로그 홈 점검 같은 네이버 블로그 운영 스킬 9개
+[Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill)(MIT)의
+구성을 참고했다. 스킬마다 실제로 돌아가는 스크립트를 두고, 말투 파일을 여러 스킬이 같이 읽는
+방식이다. nb 스킬들은 그 인스타 스킬들을 네이버 블로그와 한국어에 맞게 새로 쓴 것이고,
+blog-auto의 말투 학습(`learn.py`), 말투 점검(`check.py`), 개인 스킬 내보내기는 이 저장소에서
+새로 만들었다. 코드와 지시문은 모두 새로 작성했다.
+
 
 ## 라이선스
 

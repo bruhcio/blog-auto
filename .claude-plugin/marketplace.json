@@ -1,7 +1,15 @@
 {
   "name": "blog-auto",
-  "owner": { "name": "Jinho Yoon", "url": "https://github.com/bruhcio" },
+  "owner": {
+    "name": "Jinho Yoon",
+    "url": "https://github.com/bruhcio"
+  },
   "plugins": [
-    { "name": "blog-auto", "source": "./", "description": "내 말투로 블로그 글 쓰기", "version": "0.1.0" }
+    {
+      "name": "blog-auto",
+      "source": "./",
+      "description": "내 말투로 블로그 글 쓰기 + 네이버 블로그 운영 스킬 9개",
+      "version": "0.1.0"
+    }
   ]
 }
