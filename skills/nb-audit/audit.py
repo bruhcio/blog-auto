@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""지난 블로그 글을 내 블로그 평균과 비교해서 순위를 매긴다.
+"""blog-auto (https://github.com/bruhcio/blog-auto) · MIT © 2026 Jinho Yoon (bruhcio)
+
+지난 블로그 글을 내 블로그 평균과 비교해서 순위를 매긴다.
 
     python3 audit.py posts.csv
     python3 audit.py posts.csv --since 2026-06-01 --top 15

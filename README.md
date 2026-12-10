@@ -289,6 +289,26 @@ blog-auto의 말투 학습(`learn.py`), 말투 점검(`check.py`), 개인 스킬
 새로 만들었다. 코드와 지시문은 모두 새로 작성했다.
 
 
+## 출처 표기
+
+MIT 라이선스라서 누구나 쓰고, 고치고, 다시 배포할 수 있다. 대신 이 저장소의 코드나 문서를
+복사해서 쓸 때는 [LICENSE](LICENSE)의 저작권 표시(`Copyright (c) 2026 Jinho Yoon (bruhcio)`)를
+같이 넣어야 한다.
+
+고쳐서 공개하거나 글·영상에서 소개할 때는 한 줄 남겨 주면 고맙겠다:
+
+```
+blog-auto by bruhcio — https://github.com/bruhcio/blog-auto
+```
+
+README에 배지로 달고 싶으면:
+
+```markdown
+[![made with blog-auto](https://img.shields.io/badge/made%20with-blog--auto-DB2777?style=flat-square)](https://github.com/bruhcio/blog-auto)
+```
+
+저장소 오른쪽의 "Cite this repository"에서 인용 정보를 바로 복사할 수도 있다 ([CITATION.cff](CITATION.cff)).
+
 ## 라이선스
 
-MIT
+MIT © 2026 Jinho Yoon ([bruhcio](https://github.com/bruhcio))

@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""네이버 블로그 제목 후보를 채점하고 순위를 매긴다.
+"""blog-auto (https://github.com/bruhcio/blog-auto) · MIT © 2026 Jinho Yoon (bruhcio)
+
+네이버 블로그 제목 후보를 채점하고 순위를 매긴다.
 
     python3 titlescore.py titles.txt --keyword "성수 카페"
     python3 titlescore.py titles.txt --keyword "성수 카페" --sponsored

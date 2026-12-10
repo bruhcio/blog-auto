@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""네이버 검색광고 키워드도구에서 받은 표로 블로그 키워드 후보를 정리한다.
+"""blog-auto (https://github.com/bruhcio/blog-auto) · MIT © 2026 Jinho Yoon (bruhcio)
+
+네이버 검색광고 키워드도구에서 받은 표로 블로그 키워드 후보를 정리한다.
 
     python3 keyword.py keywords.csv
     python3 keyword.py keywords.csv --seed 성수 --max 20000

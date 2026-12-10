@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""한국어 블로그 글을 다섯 가지 기준으로 채점한다. 높을수록 사람이 쓴 글에 가깝다.
+"""blog-auto (https://github.com/bruhcio/blog-auto) · MIT © 2026 Jinho Yoon (bruhcio)
+
+한국어 블로그 글을 다섯 가지 기준으로 채점한다. 높을수록 사람이 쓴 글에 가깝다.
 
     python3 detect.py draft.txt                # 한 편 채점
     python3 detect.py before.txt after.txt     # 고치기 전후 비교

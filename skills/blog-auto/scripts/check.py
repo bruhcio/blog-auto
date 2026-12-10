@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""새로 쓴 초안이 내 말투와 얼마나 닮았는지 학습 결과(report.json)와 비교한다.
+"""blog-auto (https://github.com/bruhcio/blog-auto) · MIT © 2026 Jinho Yoon (bruhcio)
+
+새로 쓴 초안이 내 말투와 얼마나 닮았는지 학습 결과(report.json)와 비교한다.
 
     python3 check.py draft.md --profile profile/report.json
     python3 check.py draft.md --profile profile/report.json --category 시계

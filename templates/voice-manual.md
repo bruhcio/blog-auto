@@ -1,6 +1,6 @@
 # voice.md
 
-`~/.claude/naver-blog/voice.md`로 복사해서 채운다. nb-post, nb-review, nb-plan,
+`~/.claude/blog-auto/<블로그 이름>/voice.md`로 복사해서 채운다. (blog-auto로 학습하면 이 파일이 자동으로 만들어지니, nb 스킬만 쓸 때만 필요하다.) nb-post, nb-review, nb-plan,
 nb-neighbor가 이 파일을 읽는다. Claude 앱처럼 파일을 못 읽는 곳에서는 첫 요청에
 이 내용을 붙여 넣으면 된다.
 

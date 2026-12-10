@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "blog-auto를 고쳐서 배포하거나 글·영상에서 소개할 때는 아래 정보로 출처를 남겨 주세요."
+title: "blog-auto"
+abstract: "내가 쓴 블로그 글로 말투와 글 구조를 학습하고, 같은 말투로 새 글을 쓰는 Claude 스킬과 네이버 블로그 운영 스킬 모음."
+type: software
+authors:
+  - given-names: "Jinho"
+    family-names: "Yoon"
+    alias: "bruhcio"
+repository-code: "https://github.com/bruhcio/blog-auto"
+url: "https://github.com/bruhcio/blog-auto"
+license: MIT
+version: "0.1.0"
+date-released: "2026-12-10"
+keywords:
+  - claude-skill
+  - naver-blog
+  - korean
+  - writing-style

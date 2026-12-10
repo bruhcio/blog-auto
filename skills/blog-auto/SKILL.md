@@ -141,6 +141,7 @@ blog-<이름>/
   references/voice.md
   templates/<종류>.md ...
   scripts/check.py, learn.py, naverclean.py   ← 이 스킬의 것을 복사
+  LICENSE             ← 이 스킬 폴더의 LICENSE (scripts를 복사하므로 MIT 표시)
   profile/report.json
 ```
 

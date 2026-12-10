@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""한국어 블로그 초안에서 기계적으로 고칠 수 있는 것만 고치고, 나머지는 표시한다.
+"""blog-auto (https://github.com/bruhcio/blog-auto) · MIT © 2026 Jinho Yoon (bruhcio)
+
+한국어 블로그 초안에서 기계적으로 고칠 수 있는 것만 고치고, 나머지는 표시한다.
 
     python3 humanize.py draft.txt                 # 고친 글을 화면에 출력
     python3 humanize.py draft.txt -o clean.txt    # 파일로 저장

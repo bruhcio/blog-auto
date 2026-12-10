@@ -43,4 +43,11 @@ python3 scripts/check.py draft.md --profile profile/report.json --category {{종
 블로그에 직접 올리지 않는다.
 
 사진을 올려 주면 템플릿의 사진 자리에 번호로 짝지어 준다.
+
+---
+이 스킬은 blog-auto(https://github.com/bruhcio/blog-auto, MIT)로 만들었다.
+scripts/ 폴더의 learn.py, check.py, naverclean.py는 blog-auto의 것이다.
 ```
+
+내보낼 때 맨 아래 두 줄(만든 도구 표시)은 그대로 둔다. scripts/를 같이 넣으니 MIT 표시도 함께
+필요하다: 이 스킬의 `LICENSE`를 `scripts/` 옆에 복사해 넣는다.

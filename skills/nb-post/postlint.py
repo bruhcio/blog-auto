@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""발행 전에 네이버 블로그 글을 점검한다.
+"""blog-auto (https://github.com/bruhcio/blog-auto) · MIT © 2026 Jinho Yoon (bruhcio)
+
+발행 전에 네이버 블로그 글을 점검한다.
 
     python3 postlint.py post.md --keyword "성수 카페"
     python3 postlint.py post.md --keyword "성수 카페" --sponsored

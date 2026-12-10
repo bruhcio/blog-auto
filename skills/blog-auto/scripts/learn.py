@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""내가 쓴 블로그 글들을 읽고 말투와 글 구조를 숫자로 정리한다.
+"""blog-auto (https://github.com/bruhcio/blog-auto) · MIT © 2026 Jinho Yoon (bruhcio)
+
+내가 쓴 블로그 글들을 읽고 말투와 글 구조를 숫자로 정리한다.
 
     python3 learn.py 시계=post1.txt 시계=post2.txt 향수=post3.txt 일상=post4.txt
     python3 learn.py posts/*.txt --out profile/          # 종류 없이
