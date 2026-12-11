@@ -65,8 +65,11 @@ def main(argv=None):
 
     raw = open(a.draft, encoding="utf-8").read()
     lines = clean(raw)
-    d = analyze([("draft", "draft", lines)])
-    sents = sentences_of(body_lines(lines))
+    # 말투 통계에서는 채울 칸만 있는 줄과 마크다운 소제목(###)을 뺀다
+    vlines = [l for l in lines if not re.match(r"^\s*(\{\{.*\}\}\s*$|#{1,6}\s|제목\s*:)", l)]
+    vlines = [re.sub(r"\{\{[^}]*\}\}", "값", l) for l in vlines]
+    d = analyze([("draft", "draft", vlines)])
+    sents = sentences_of(body_lines(vlines))
 
     out = []
     score = 100.0
