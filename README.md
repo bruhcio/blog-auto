@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img alt="blog-auto: 내 글로 배우고, 내 말투로 쓴다" src="assets/banner-light.svg" width="100%">
+    <img alt="blog-auto: 내 말투를 학습한 블로그 글 작성 스킬" src="assets/banner-light.svg" width="100%">
   </picture>
 </p>
 

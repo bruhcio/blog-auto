@@ -21,7 +21,7 @@ MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
 
 TEXT = {
     "ko": {
-        "tagline": "내 글로 배우고, 내 말투로 쓴다",
+        "tagline": "내 말투를 학습한 블로그 글 작성 스킬",
         "slot": "[사진]",
         "steps": ["LEARN 학습", "WRITE 쓰기", "CHECK 점검"],
         "banner_desc": "내 글로 말투를 배우고, 내 말투로 블로그 글을 쓰는 Claude 스킬",
