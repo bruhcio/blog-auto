@@ -1,7 +1,6 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-en-dark.svg">
-    <img alt="blog-auto: learns from your posts, writes in your voice" src="assets/banner-en-light.svg" width="100%">
+    <img alt="blog-auto: learns from your posts, writes in your voice" src="assets/banner-en-dark.svg" width="100%">
   </picture>
 </p>
 
@@ -63,8 +62,7 @@ Claude asks for what it needs in one go (price, how long you used it, what you l
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/skillmap-en-dark.svg">
-    <img alt="Skill map. Before: nb-keyword, nb-plan. Write: blog-auto, nb-review, nb-repurpose. After: nb-post, nb-human. Grow: nb-audit, nb-profile, nb-neighbor" src="assets/skillmap-en-light.svg" width="100%">
+    <img alt="Skill map. Before: nb-keyword, nb-plan. Write: blog-auto, nb-review, nb-repurpose. After: nb-post, nb-human. Grow: nb-audit, nb-profile, nb-neighbor" src="assets/skillmap-en-dark.svg" width="100%">
   </picture>
 </p>
 
@@ -120,8 +118,7 @@ Claude asks for what it needs in one go (price, how long you used it, what you l
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/flow-en-dark.svg">
-  <img alt="How it works: Claude does 01 Learn, 02 Write, 03 Check; you do 04 Publish" src="assets/flow-en-light.svg" width="100%">
+  <img alt="How it works: Claude does 01 Learn, 02 Write, 03 Check; you do 04 Publish" src="assets/flow-en-dark.svg" width="100%">
 </picture>
 
 Ask an AI for a blog post and you usually get something that opens with "Today, let's take a look at…". blog-auto reads your posts first. It counts your sentence endings, emoticons, lines you repeat across posts and where your photos sit, and uses those numbers to write and to check.

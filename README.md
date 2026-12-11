@@ -1,7 +1,6 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img alt="blog-auto: 내 말투를 학습한 블로그 글 작성 스킬" src="assets/banner-light.svg" width="100%">
+    <img alt="blog-auto: 내 말투를 학습한 블로그 글 작성 스킬" src="assets/banner-dark.svg" width="100%">
   </picture>
 </p>
 
@@ -61,8 +60,7 @@ Claude가 글에 필요한 정보(가격, 사용 기간, 좋았던 점, 아쉬�
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/skillmap-dark.svg">
-    <img alt="스킬 지도: 쓰기 전(nb-keyword, nb-plan), 쓰기(blog-auto, nb-review, nb-repurpose), 쓴 뒤(nb-post, nb-human), 운영(nb-audit, nb-profile, nb-neighbor)" src="assets/skillmap-light.svg" width="100%">
+    <img alt="스킬 지도: 쓰기 전(nb-keyword, nb-plan), 쓰기(blog-auto, nb-review, nb-repurpose), 쓴 뒤(nb-post, nb-human), 운영(nb-audit, nb-profile, nb-neighbor)" src="assets/skillmap-dark.svg" width="100%">
   </picture>
 </p>
 
@@ -118,8 +116,7 @@ Claude가 글에 필요한 정보(가격, 사용 기간, 좋았던 점, 아쉬�
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/flow-dark.svg">
-  <img alt="작동 흐름: 01 학습, 02 쓰기, 03 점검은 Claude가, 04 발행은 사용자가 한다" src="assets/flow-light.svg" width="100%">
+  <img alt="작동 흐름: 01 학습, 02 쓰기, 03 점검은 Claude가, 04 발행은 사용자가 한다" src="assets/flow-dark.svg" width="100%">
 </picture>
 
 AI에게 블로그 글을 맡기면 대개 "오늘은 ~에 대해 알아보겠습니다"로 시작하는 천편일률적인 글이 나옵니다. blog-auto는 먼저 내 글을 분석해 어미 비율, 이모티콘 빈도, 여러 글에 반복되는 표현, 사진 배치를 수치로 뽑습니다. 초안을 쓸 때도, 점수를 매길 때도 이 수치를 기준으로 삼습니다.
