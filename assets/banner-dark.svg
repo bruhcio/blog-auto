@@ -7,9 +7,9 @@
 <line x1="0" y1="356" x2="1280" y2="356" stroke="#27272A"/>
 <text x="80" y="44" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" letter-spacing="2" fill="#A1A1AA">CLAUDE SKILL — KOREAN BLOG WRITER</text>
 <text x="1200" y="44" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" letter-spacing="2" fill="#A1A1AA">MIT</text>
-<rect x="80" y="112" width="12" height="148" fill="#F472B6"/>
-<text x="116" y="214" font-family="'Libre Bodoni','Bodoni 72',Didot,'Noto Serif KR','Nanum Myeongjo',Georgia,serif" font-size="112" font-weight="700" fill="#FAFAFA" letter-spacing="-2">blog-auto</text>
-<text x="120" y="262" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="30" font-weight="500" fill="#D4D4D8">내 글로 배우고, 내 말투로 쓴다</text>
+<rect x="80" y="104" width="12" height="196" fill="#F472B6"/>
+<text x="116" y="196" font-family="'Libre Bodoni','Bodoni 72',Didot,'Noto Serif KR','Nanum Myeongjo',Georgia,serif" font-size="96" font-weight="700" fill="#FAFAFA" letter-spacing="-2">blog-auto</text>
+<text x="120" y="290" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="28" font-weight="500" fill="#D4D4D8">내 글로 배우고, 내 말투로 쓴다</text>
 <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16" letter-spacing="1.5">
   <text x="80" y="392" fill="#F472B6">01</text><text x="112" y="392" fill="#FAFAFA">LEARN 학습</text>
   <text x="400" y="392" fill="#F472B6">02</text><text x="432" y="392" fill="#FAFAFA">WRITE 쓰기</text>

@@ -50,10 +50,10 @@ TEXT = {
         "flow_title": "How blog-auto works",
         "flow_who": "Claude 01–03 · You 04",
         "flow": [
-            ("01", "Learn", ["Paste 3–10 of your posts", "learn.py counts endings,", "emoticons, repeated lines", "→ voice.md + templates"]),
-            ("02", "Write", ["/blog-auto + what to write", "Your template, your phrases", "Unknown facts stay {{blank}}", "→ draft + [photo] slots"]),
-            ("03", "Check", ["check.py: voice score", "AI phrases, ad disclosure", "Under 80 → rewrite", "→ photo checklist"]),
-            ("04", "Publish", ["Paste into the editor", "Drop photos in the slots", "Fix heading styles", "→ you hit publish"]),
+            ("01", "Learn", ["Paste 3–10 posts", "learn.py counts endings", "emoticons, repeats", "→ voice.md + templates"]),
+            ("02", "Write", ["/blog-auto + your topic", "Your template + phrases", "Unknowns stay {{blank}}", "→ draft + [photo] slots"]),
+            ("03", "Check", ["check.py: voice score", "AI phrases, ad labels", "Under 80 → rewrite", "→ photo checklist"]),
+            ("04", "Publish", ["Paste into the editor", "Drop photos in slots", "Fix heading styles", "→ you hit publish"]),
         ],
         "map_title": "Skill map",
         "map_note": "★ is the main skill. Pick the others as you need them",
@@ -67,6 +67,17 @@ TEXT = {
 }
 
 
+def worst_width(s, size):
+    """글꼴이 바뀌어도 넘치지 않게, 가장 넓은 경우(고정폭 0.62em, 한글 1em)로 폭을 어림한다."""
+    return sum(size * (1.0 if ord(c) >= 0x1100 and not 0x2000 <= ord(c) <= 0x2BFF else 0.62) for c in s)
+
+
+def fits(s, size, room, where):
+    w = worst_width(s, size)
+    if w > room:
+        raise SystemExit(f"글자가 넘칠 수 있음 ({where}): {s!r} 약 {w:.0f} > {room}")
+
+
 def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
@@ -75,6 +86,8 @@ def banner(t, L):
     W, H = 1280, 420
     grid = "".join('<line x1="%d" y1="0" x2="%d" y2="%d" stroke="%s" stroke-width="1"/>' % (x, x, H, t["line"]) for x in range(80, W, 160))
     s = L["steps"]
+    fits("blog-auto", 96, 960 - 116 - 24, "배너 제목")
+    fits(L["tagline"], 28, 960 - 120 - 24, "배너 부제")
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t d">
 <title id="t">blog-auto</title>
 <desc id="d">{esc(L["banner_desc"])}</desc>
@@ -84,9 +97,9 @@ def banner(t, L):
 <line x1="0" y1="{H-64}" x2="{W}" y2="{H-64}" stroke="{t['line']}"/>
 <text x="80" y="44" font-family="{MONO}" font-size="15" letter-spacing="2" fill="{t['muted']}">CLAUDE SKILL — KOREAN BLOG WRITER</text>
 <text x="{W-80}" y="44" text-anchor="end" font-family="{MONO}" font-size="15" letter-spacing="2" fill="{t['muted']}">MIT</text>
-<rect x="80" y="112" width="12" height="148" fill="{t['accent']}"/>
-<text x="116" y="214" font-family="{SERIF}" font-size="112" font-weight="700" fill="{t['ink']}" letter-spacing="-2">blog-auto</text>
-<text x="120" y="262" font-family="{SANS}" font-size="30" font-weight="500" fill="{t['sub']}">{esc(L["tagline"])}</text>
+<rect x="80" y="104" width="12" height="196" fill="{t['accent']}"/>
+<text x="116" y="196" font-family="{SERIF}" font-size="96" font-weight="700" fill="{t['ink']}" letter-spacing="-2">blog-auto</text>
+<text x="120" y="290" font-family="{SANS}" font-size="28" font-weight="500" fill="{t['sub']}">{esc(L["tagline"])}</text>
 <g font-family="{MONO}" font-size="16" letter-spacing="1.5">
   <text x="80" y="{H-28}" fill="{t['accent']}">01</text><text x="112" y="{H-28}" fill="{t['ink']}">{esc(s[0])}</text>
   <text x="400" y="{H-28}" fill="{t['accent']}">02</text><text x="432" y="{H-28}" fill="{t['ink']}">{esc(s[1])}</text>
@@ -108,7 +121,8 @@ def banner(t, L):
 
 def flow(t, L):
     W, H = 1280, 360
-    cw, gap, x0, y0 = 256, 32, 80, 72
+    x0, gap, y0, pad = 80, 24, 72, 20
+    cw = (W - 2 * x0 - 3 * gap) // 4
     p = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="ft">',
          f'<title id="ft">{esc(L["flow_title"])}</title>',
          f'<rect width="{W}" height="{H}" fill="{t["bg"]}"/>',
@@ -119,15 +133,17 @@ def flow(t, L):
         user = i == 3
         dash = ' stroke-dasharray="6 4"' if user else ""
         p.append(f'<rect x="{x}" y="{y0}" width="{cw}" height="240" fill="{t["card"]}" stroke="{t["accent"] if user else t["line"]}"{dash}/>')
-        p.append(f'<text x="{x+24}" y="{y0+44}" font-family="{MONO}" font-size="16" fill="{t["accent"]}">{n}</text>')
-        p.append(f'<text x="{x+24}" y="{y0+88}" font-family="{SERIF}" font-size="38" font-weight="700" fill="{t["ink"]}">{esc(title)}</text>')
-        p.append(f'<line x1="{x+24}" y1="{y0+106}" x2="{x+cw-24}" y2="{y0+106}" stroke="{t["line"]}"/>')
+        p.append(f'<text x="{x+pad}" y="{y0+44}" font-family="{MONO}" font-size="16" fill="{t["accent"]}">{n}</text>')
+        p.append(f'<text x="{x+pad}" y="{y0+90}" font-family="{SERIF}" font-size="36" font-weight="700" fill="{t["ink"]}">{esc(title)}</text>')
+        p.append(f'<line x1="{x+pad}" y1="{y0+108}" x2="{x+cw-pad}" y2="{y0+106}" stroke="{t["line"]}"/>')
+        fits(title, 36, cw - 2 * pad, "흐름 제목")
         for j, r in enumerate(rows):
+            fits(r, 15, cw - 2 * pad, "흐름 설명")
             col = t["ink"] if r.startswith("→") else t["sub"]
-            p.append(f'<text x="{x+24}" y="{y0+138+j*26}" font-family="{SANS}" font-size="16" fill="{col}">{esc(r)}</text>')
+            p.append(f'<text x="{x+pad}" y="{y0+140+j*26}" font-family="{SANS}" font-size="15" fill="{col}">{esc(r)}</text>')
         if i < 3:
-            ax = x + cw + 6
-            p.append(f'<path d="M{ax} {y0+120} l{gap-12} 0 m-7 -6 l7 6 l-7 6" fill="none" stroke="{t["muted"]}" stroke-width="2"/>')
+            ax = x + cw + 4
+            p.append(f'<path d="M{ax} {y0+120} l{gap-8} 0 m-7 -6 l7 6 l-7 6" fill="none" stroke="{t["muted"]}" stroke-width="2"/>')
     p.append("</svg>")
     return "\n".join(p) + "\n"
 
@@ -154,6 +170,8 @@ def skillmap(t, L):
             fill = t["tint"] if main else t["card"]
             stroke = t["accent"] if main else t["line"]
             sw = 2 if main else 1
+            fits(name, 20, cw - 40, "스킬 이름")
+            fits(desc, 18, cw - 40, "스킬 설명")
             p.append(f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>')
             p.append(f'<text x="{x+20}" y="{y+42}" font-family="{MONO}" font-size="20" font-weight="700" fill="{t["ink"]}">{esc(name)}</text>')
             p.append(f'<text x="{x+20}" y="{y+76}" font-family="{SANS}" font-size="18" fill="{t["sub"]}">{esc(desc)}</text>')

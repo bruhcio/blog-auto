@@ -7,9 +7,9 @@
 <line x1="0" y1="356" x2="1280" y2="356" stroke="#E4E4E7"/>
 <text x="80" y="44" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" letter-spacing="2" fill="#71717A">CLAUDE SKILL — KOREAN BLOG WRITER</text>
 <text x="1200" y="44" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" letter-spacing="2" fill="#71717A">MIT</text>
-<rect x="80" y="112" width="12" height="148" fill="#DB2777"/>
-<text x="116" y="214" font-family="'Libre Bodoni','Bodoni 72',Didot,'Noto Serif KR','Nanum Myeongjo',Georgia,serif" font-size="112" font-weight="700" fill="#18181B" letter-spacing="-2">blog-auto</text>
-<text x="120" y="262" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="30" font-weight="500" fill="#3F3F46">Learns from your posts. Writes in your voice.</text>
+<rect x="80" y="104" width="12" height="196" fill="#DB2777"/>
+<text x="116" y="196" font-family="'Libre Bodoni','Bodoni 72',Didot,'Noto Serif KR','Nanum Myeongjo',Georgia,serif" font-size="96" font-weight="700" fill="#18181B" letter-spacing="-2">blog-auto</text>
+<text x="120" y="290" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="28" font-weight="500" fill="#3F3F46">Learns from your posts. Writes in your voice.</text>
 <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16" letter-spacing="1.5">
   <text x="80" y="392" fill="#DB2777">01</text><text x="112" y="392" fill="#18181B">LEARN</text>
   <text x="400" y="392" fill="#DB2777">02</text><text x="432" y="392" fill="#18181B">WRITE</text>
