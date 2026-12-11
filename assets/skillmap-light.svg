@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="520" viewBox="0 0 1280 520" role="img" aria-labelledby="mt">
+<title id="mt">스킬 지도</title>
+<rect width="1280" height="520" fill="#FAFAFA"/>
+<text x="80" y="44" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" letter-spacing="2" fill="#71717A">SKILL MAP</text>
+<text x="1200" y="44" text-anchor="end" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="16" fill="#71717A">★ 표시가 메인. 나머지는 필요한 것만 골라 쓴다</text>
+<line x1="80" y1="62" x2="1200" y2="62" stroke="#E4E4E7"/>
+<text x="80" y="96" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16" fill="#DB2777">01</text>
+<text x="116" y="97" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="22" font-weight="700" fill="#18181B">쓰기 전</text>
+<rect x="80" y="120" width="262" height="104" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+<text x="100" y="162" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="20" font-weight="700" fill="#18181B">nb-keyword</text>
+<text x="100" y="196" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="18" fill="#3F3F46">키워드 고르기</text>
+<rect x="80" y="240" width="262" height="104" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+<text x="100" y="282" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="20" font-weight="700" fill="#18181B">nb-plan</text>
+<text x="100" y="316" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="18" fill="#3F3F46">한 주 발행 계획</text>
+<text x="366" y="96" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16" fill="#DB2777">02</text>
+<text x="402" y="97" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="22" font-weight="700" fill="#18181B">쓰기</text>
+<rect x="366" y="120" width="262" height="104" fill="#FCE7F3" stroke="#DB2777" stroke-width="2"/>
+<text x="386" y="162" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="20" font-weight="700" fill="#18181B">blog-auto ★</text>
+<text x="386" y="196" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="18" fill="#3F3F46">내 말투 학습·글쓰기</text>
+<rect x="366" y="240" width="262" height="104" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+<text x="386" y="282" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="20" font-weight="700" fill="#18181B">nb-review</text>
+<text x="386" y="316" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="18" fill="#3F3F46">후기·협찬 표시</text>
+<rect x="366" y="360" width="262" height="104" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+<text x="386" y="402" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="20" font-weight="700" fill="#18181B">nb-repurpose</text>
+<text x="386" y="436" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="18" fill="#3F3F46">영상·인스타 → 글</text>
+<text x="652" y="96" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16" fill="#DB2777">03</text>
+<text x="688" y="97" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="22" font-weight="700" fill="#18181B">쓴 뒤</text>
+<rect x="652" y="120" width="262" height="104" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+<text x="672" y="162" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="20" font-weight="700" fill="#18181B">nb-post</text>
+<text x="672" y="196" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="18" fill="#3F3F46">제목·발행 전 점검</text>
+<rect x="652" y="240" width="262" height="104" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+<text x="672" y="282" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="20" font-weight="700" fill="#18181B">nb-human</text>
+<text x="672" y="316" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="18" fill="#3F3F46">AI 문체 정리</text>
+<text x="938" y="96" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16" fill="#DB2777">04</text>
+<text x="974" y="97" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="22" font-weight="700" fill="#18181B">운영</text>
+<rect x="938" y="120" width="262" height="104" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+<text x="958" y="162" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="20" font-weight="700" fill="#18181B">nb-audit</text>
+<text x="958" y="196" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="18" fill="#3F3F46">지난 글 분석</text>
+<rect x="938" y="240" width="262" height="104" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+<text x="958" y="282" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="20" font-weight="700" fill="#18181B">nb-profile</text>
+<text x="958" y="316" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="18" fill="#3F3F46">블로그 홈 점검</text>
+<rect x="938" y="360" width="262" height="104" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+<text x="958" y="402" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="20" font-weight="700" fill="#18181B">nb-neighbor</text>
+<text x="958" y="436" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="18" fill="#3F3F46">댓글·이웃 소통</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-labelledby="t d">
+<title id="t">blog-auto</title>
+<desc id="d">A Claude skill that learns your writing voice from your own blog posts and writes new ones in it</desc>
+<rect width="1280" height="420" fill="#FAFAFA"/>
+<line x1="80" y1="0" x2="80" y2="420" stroke="#E4E4E7" stroke-width="1"/><line x1="240" y1="0" x2="240" y2="420" stroke="#E4E4E7" stroke-width="1"/><line x1="400" y1="0" x2="400" y2="420" stroke="#E4E4E7" stroke-width="1"/><line x1="560" y1="0" x2="560" y2="420" stroke="#E4E4E7" stroke-width="1"/><line x1="720" y1="0" x2="720" y2="420" stroke="#E4E4E7" stroke-width="1"/><line x1="880" y1="0" x2="880" y2="420" stroke="#E4E4E7" stroke-width="1"/><line x1="1040" y1="0" x2="1040" y2="420" stroke="#E4E4E7" stroke-width="1"/><line x1="1200" y1="0" x2="1200" y2="420" stroke="#E4E4E7" stroke-width="1"/>
+<line x1="0" y1="64" x2="1280" y2="64" stroke="#E4E4E7"/>
+<line x1="0" y1="356" x2="1280" y2="356" stroke="#E4E4E7"/>
+<text x="80" y="44" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" letter-spacing="2" fill="#71717A">CLAUDE SKILL — KOREAN BLOG WRITER</text>
+<text x="1200" y="44" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" letter-spacing="2" fill="#71717A">MIT</text>
+<rect x="80" y="112" width="12" height="148" fill="#DB2777"/>
+<text x="116" y="214" font-family="'Libre Bodoni','Bodoni 72',Didot,'Noto Serif KR','Nanum Myeongjo',Georgia,serif" font-size="112" font-weight="700" fill="#18181B" letter-spacing="-2">blog-auto</text>
+<text x="120" y="262" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="30" font-weight="500" fill="#3F3F46">Learns from your posts. Writes in your voice.</text>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16" letter-spacing="1.5">
+  <text x="80" y="392" fill="#DB2777">01</text><text x="112" y="392" fill="#18181B">LEARN</text>
+  <text x="400" y="392" fill="#DB2777">02</text><text x="432" y="392" fill="#18181B">WRITE</text>
+  <text x="720" y="392" fill="#DB2777">03</text><text x="752" y="392" fill="#18181B">CHECK</text>
+  <text x="1200" y="392" text-anchor="end" fill="#71717A">/blog-auto</text>
+</g>
+<g transform="translate(960,112)">
+  <rect width="240" height="180" fill="#FFFFFF" stroke="#E4E4E7"/>
+  <rect x="20" y="22" width="120" height="10" fill="#18181B"/>
+  <rect x="20" y="46" width="200" height="6" fill="#E4E4E7"/>
+  <rect x="20" y="60" width="176" height="6" fill="#E4E4E7"/>
+  <rect x="20" y="80" width="200" height="56" fill="none" stroke="#DB2777" stroke-dasharray="5 4"/>
+  <text x="120" y="113" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" fill="#DB2777">[photo]</text>
+  <rect x="20" y="150" width="160" height="6" fill="#E4E4E7"/>
+</g>
+</svg>

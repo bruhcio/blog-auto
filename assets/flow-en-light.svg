@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="ft">
+<title id="ft">How blog-auto works</title>
+<rect width="1280" height="360" fill="#FAFAFA"/>
+<text x="80" y="44" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" letter-spacing="2" fill="#71717A">HOW IT WORKS</text>
+<text x="1200" y="44" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" fill="#71717A">Claude 01–03 · You 04</text>
+<rect x="80" y="72" width="256" height="240" fill="#FFFFFF" stroke="#E4E4E7"/>
+<text x="104" y="116" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16" fill="#DB2777">01</text>
+<text x="104" y="160" font-family="'Libre Bodoni','Bodoni 72',Didot,'Noto Serif KR','Nanum Myeongjo',Georgia,serif" font-size="38" font-weight="700" fill="#18181B">Learn</text>
+<line x1="104" y1="178" x2="312" y2="178" stroke="#E4E4E7"/>
+<text x="104" y="210" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="16" fill="#3F3F46">Paste 3–10 of your posts</text>
+<text x="104" y="236" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="16" fill="#3F3F46">learn.py counts endings,</text>
+<text x="104" y="262" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="16" fill="#3F3F46">emoticons, repeated lines</text>
+<text x="104" y="288" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="16" fill="#18181B">→ voice.md + templates</text>
+<path d="M342 192 l20 0 m-7 -6 l7 6 l-7 6" fill="none" stroke="#71717A" stroke-width="2"/>
+<rect x="368" y="72" width="256" height="240" fill="#FFFFFF" stroke="#E4E4E7"/>
+<text x="392" y="116" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16" fill="#DB2777">02</text>
+<text x="392" y="160" font-family="'Libre Bodoni','Bodoni 72',Didot,'Noto Serif KR','Nanum Myeongjo',Georgia,serif" font-size="38" font-weight="700" fill="#18181B">Write</text>
+<line x1="392" y1="178" x2="600" y2="178" stroke="#E4E4E7"/>
+<text x="392" y="210" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="16" fill="#3F3F46">/blog-auto + what to write</text>
+<text x="392" y="236" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="16" fill="#3F3F46">Your template, your phrases</text>
+<text x="392" y="262" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="16" fill="#3F3F46">Unknown facts stay {{blank}}</text>
+<text x="392" y="288" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="16" fill="#18181B">→ draft + [photo] slots</text>
+<path d="M630 192 l20 0 m-7 -6 l7 6 l-7 6" fill="none" stroke="#71717A" stroke-width="2"/>
+<rect x="656" y="72" width="256" height="240" fill="#FFFFFF" stroke="#E4E4E7"/>
+<text x="680" y="116" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16" fill="#DB2777">03</text>
+<text x="680" y="160" font-family="'Libre Bodoni','Bodoni 72',Didot,'Noto Serif KR','Nanum Myeongjo',Georgia,serif" font-size="38" font-weight="700" fill="#18181B">Check</text>
+<line x1="680" y1="178" x2="888" y2="178" stroke="#E4E4E7"/>
+<text x="680" y="210" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="16" fill="#3F3F46">check.py: voice score</text>
+<text x="680" y="236" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="16" fill="#3F3F46">AI phrases, ad disclosure</text>
+<text x="680" y="262" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="16" fill="#3F3F46">Under 80 → rewrite</text>
+<text x="680" y="288" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="16" fill="#18181B">→ photo checklist</text>
+<path d="M918 192 l20 0 m-7 -6 l7 6 l-7 6" fill="none" stroke="#71717A" stroke-width="2"/>
+<rect x="944" y="72" width="256" height="240" fill="#FFFFFF" stroke="#DB2777" stroke-dasharray="6 4"/>
+<text x="968" y="116" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16" fill="#DB2777">04</text>
+<text x="968" y="160" font-family="'Libre Bodoni','Bodoni 72',Didot,'Noto Serif KR','Nanum Myeongjo',Georgia,serif" font-size="38" font-weight="700" fill="#18181B">Publish</text>
+<line x1="968" y1="178" x2="1176" y2="178" stroke="#E4E4E7"/>
+<text x="968" y="210" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="16" fill="#3F3F46">Paste into the editor</text>
+<text x="968" y="236" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="16" fill="#3F3F46">Drop photos in the slots</text>
+<text x="968" y="262" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="16" fill="#3F3F46">Fix heading styles</text>
+<text x="968" y="288" font-family="'Public Sans',-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="16" fill="#18181B">→ you hit publish</text>
+</svg>

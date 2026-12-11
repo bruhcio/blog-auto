@@ -9,52 +9,136 @@
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-18181B?style=flat-square"></a>
   <img alt="Claude Skill" src="https://img.shields.io/badge/Claude-Skill-DB2777?style=flat-square">
   <img alt="Python standard library only" src="https://img.shields.io/badge/python-stdlib%20only-3F3F46?style=flat-square">
-  <img alt="Korean" src="https://img.shields.io/badge/lang-한국어-3F3F46?style=flat-square">
 </p>
 
-<p align="center"><b>내가 쓴 블로그 글 몇 편을 주면 말투와 글 구조를 배우고, 그 말투로 새 글을 쓰는 Claude 스킬.</b><br>
-사진 들어갈 자리까지 표시해 주고, 발행 전에 "이게 내 말투가 맞나"를 숫자로 점검한다.<br>
-키워드 고르기, 주간 계획, 이웃 댓글, 블로그 홈 점검 같은 네이버 블로그 운영 스킬 9개도 같이 들어 있다.</p>
+<p align="center"><b>한국어</b> · <a href="README.en.md">English</a></p>
 
----
+내가 쓴 블로그 글 몇 편을 주면 Claude가 말투와 글 구조를 배우고, 그 말투로 새 글을 씁니다. 초안에는 사진 들어갈 자리가 표시되고, 내 글과 얼마나 닮았는지 점수가 붙습니다. 네이버 블로그 운영을 돕는 스킬 9개도 같이 들어 있습니다.
 
-## 무엇을 하나
+## 먼저 알아 둘 것
 
-블로그를 오래 쓴 사람은 자기만의 틀이 있다. 리뷰를 여는 첫 문장, 단점을 꺼내는 말버릇,
-별점 항목, 사진을 넣는 순서. AI에게 글을 맡기면 이게 다 사라지고 "오늘은 ~에 대해
-알아보겠습니다"가 남는다.
+- 설치하는 프로그램(EXE)은 없습니다. Claude가 읽고 따라 하는 지시문과, 중간에 Claude가 돌리는 작은 파이썬 스크립트가 전부입니다.
+- 초안은 Claude가 씁니다. 스마트에디터에 붙여 넣고, 표시된 자리에 사진을 넣고, 발행 버튼은 직접 누릅니다.
+- 알려 주지 않은 가격이나 사용 기간은 지어내지 않고 `{{직접 확인: 가격}}`처럼 빈칸으로 남깁니다.
 
-`blog-auto`는 반대로 간다. 내 글을 먼저 읽고, 어미 비율과 이모티콘 빈도와 반복 문구와
-사진 위치를 센 다음, 그 숫자를 기준으로 쓰고 기준으로 점검한다.
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/flow-dark.svg">
-    <img alt="작동 흐름: 01 학습, 02 쓰기, 03 점검은 Claude가, 04 발행은 사용자가 한다" src="assets/flow-light.svg" width="100%">
-  </picture>
-</p>
-
-**설치 프로그램(EXE)이 아니다.** Claude가 읽고 따라 하는 지시문과 템플릿, 그리고 Claude가
-중간에 실행하는 작은 파이썬 스크립트 묶음이다. 글은 Claude가 쓰고, 사진을 넣고 발행하는 건
-사용자가 한다.
-
-## 빠른 시작
+## 3단계로 시작하기
 
 ### 1. 설치
 
-**Claude Code**
+Claude Code에서는 터미널에 두 줄을 넣습니다.
+
+```bash
+git clone https://github.com/bruhcio/blog-auto.git
+cp -r blog-auto/skills/* ~/.claude/skills/
+```
+
+Claude 앱(웹, 데스크톱, 모바일)에서는 `skills/blog-auto` 폴더를 zip으로 묶어 **사용자 정의 → 스킬 → 스킬 업로드**로 올립니다. 다른 설치 방법은 [더 자세히](#더-자세히)에 있습니다.
+
+### 2. 내 글 학습 (처음 한 번)
+
+```
+/blog-auto 학습
+```
+
+평소 쓴 글 3~10편을 붙여 넣습니다. 글에서 전체 선택(Ctrl+A)하고 복사해 붙이면 됩니다. 사진, 인용구, 링크 카드에서 딸려 온 글자는 알아서 지웁니다. 리뷰와 일상처럼 종류가 섞여 있으면 글마다 종류를 알려 주세요.
+
+학습이 끝나면 Claude가 찾은 말투 특징을 보여 주고, 짧은 테스트 글을 써서 내 말투 같은지 묻습니다.
+
+### 3. 쓰기
+
+```
+/blog-auto 지난주에 산 만년필 리뷰 써줘
+```
+
+Claude가 필요한 정보(가격, 쓴 기간, 좋았던 점, 아쉬운 점)를 한 번에 묻고, 받은 답만으로 씁니다. 받는 것은 네 가지입니다.
+
+1. 에디터에 붙여 넣을 본문 (`[사진: 다이얼 정면, 자연광]` 같은 사진 자리 포함)
+2. 찍어야 할 사진 목록
+3. 아직 남은 빈칸
+4. 말투 점수
+
+## 스킬 10개, 언제 쓰나
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/skillmap-dark.svg">
+    <img alt="스킬 지도: 쓰기 전(nb-keyword, nb-plan), 쓰기(blog-auto, nb-review, nb-repurpose), 쓴 뒤(nb-post, nb-human), 운영(nb-audit, nb-profile, nb-neighbor)" src="assets/skillmap-light.svg" width="100%">
+  </picture>
+</p>
+
+처음엔 `blog-auto` 하나로 충분하고, 나머지는 필요할 때 더하면 됩니다. 스킬 이름을 외울 필요는 없습니다. 아래 예시처럼 평소 말로 부탁하면 Claude가 맞는 스킬을 고릅니다.
+
+| 스킬 | 이럴 때 | 이렇게 말하면 |
+| --- | --- | --- |
+| **`blog-auto`** | 내 말투로 글을 쓰고 싶을 때 | "블로그 말투 학습해줘" / "이 만년필 리뷰 써줘" |
+| `nb-keyword` | 무슨 키워드로 쓸지 고민될 때 | "이 키워드도구 표로 쓸 만한 키워드 골라줘" |
+| `nb-plan` | 이번 주에 뭘 올릴지 정할 때 | "이번 주 발행 계획 짜줘" |
+| `nb-review` | 체험단이나 협찬 후기를 쓸 때 | "협찬받은 이어폰 후기 써줘" |
+| `nb-repurpose` | 영상이나 인스타 글을 블로그로 옮길 때 | "이 유튜브 대본으로 블로그 글 뽑아줘" |
+| `nb-post` | 발행 직전에 제목과 본문을 점검할 때 | "제목 후보 채점해줘" / "발행 전 점검해줘" |
+| `nb-human` | 글에서 AI 티를 지우고 싶을 때 | "AI 티 안 나게 다듬어줘" |
+| `nb-audit` | 지난 글 중 뭐가 잘됐는지 볼 때 | "블로그 통계 보고 잘된 글 알려줘" |
+| `nb-profile` | 블로그 이름, 소개글, 카테고리를 손볼 때 | "내 블로그 홈 점검해줘" |
+| `nb-neighbor` | 이웃 댓글이나 서로이웃 메시지를 쓸 때 | "이 글에 달 댓글 써줘" |
+
+## 자주 하는 일
+
+### 리뷰 한 편 올리기
+
+1. `/blog-auto 학습` (처음 한 번만)
+2. "○○ 리뷰 써줘"
+3. 찍은 사진을 올리면 Claude가 사진마다 들어갈 자리를 짝지어 줍니다
+4. 에디터에 붙여 넣고 발행
+
+### 키워드부터 정하고 쓰기
+
+1. 키워드도구 표를 주고 쓸 만한 키워드를 골라 달라고 합니다 (`nb-keyword`)
+2. 고른 키워드로 "리뷰 써줘"
+3. "발행 전 점검해줘" (`nb-post`)
+
+### 블로그 전체 손보기
+
+1. "블로그 홈 점검해줘" (`nb-profile`)
+2. 지난 글 통계를 주고 뭐가 잘됐는지 묻습니다 (`nb-audit`)
+3. "다음 4주 계획 짜줘" (`nb-plan`)
+
+## 지키는 것
+
+- 내가 준 답과 원래 글에 없는 경험, 숫자, 가격은 쓰지 않습니다.
+- 본인 글로만 학습합니다. 다른 사람 블로그를 넣어 그 사람 말투를 흉내 내지 않습니다.
+- 협찬 글은 제목이나 첫 부분에 협찬 표시를 넣습니다. 공정거래위원회 「추천·보증 등에 관한 표시·광고 심사지침」이 블로그에 요구하는 방식이고, "소정의 수수료를 받을 수 있음" 같은 조건부 문구는 점검에서 걸러냅니다.
+- 점수는 이 저장소의 규칙으로 계산합니다. AI 탐지기 판정도, 네이버 기준도 아니고, 상위 노출을 보장하지 않습니다.
+- 스크립트는 파이썬 표준 라이브러리만 쓰고 인터넷에 접속하지 않습니다.
+
+## 더 자세히
+
+<details>
+<summary><b>작동 방식</b></summary>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/flow-dark.svg">
+  <img alt="작동 흐름: 01 학습, 02 쓰기, 03 점검은 Claude가, 04 발행은 사용자가 한다" src="assets/flow-light.svg" width="100%">
+</picture>
+
+AI에게 블로그 글을 맡기면 보통 "오늘은 ~에 대해 알아보겠습니다"로 시작하는 글이 나옵니다. blog-auto는 내 글을 먼저 읽고 어미 비율, 이모티콘 빈도, 여러 글에 반복된 문구, 사진 위치를 셉니다. 쓸 때도 점검할 때도 그 숫자를 기준으로 삼습니다.
+
+</details>
+
+<details>
+<summary><b>설치 방법 전체</b></summary>
+
+<br>
+
+Claude Code:
 
 ```bash
 git clone https://github.com/bruhcio/blog-auto.git
 
-# 전부 (blog-auto + nb 스킬 9개)
-cp -r blog-auto/skills/* ~/.claude/skills/
-
-# blog-auto만
-cp -r blog-auto/skills/blog-auto ~/.claude/skills/
-
-# 골라서 (예: 키워드와 발행 전 점검만 추가)
-cp -r blog-auto/skills/nb-keyword blog-auto/skills/nb-post ~/.claude/skills/
+cp -r blog-auto/skills/* ~/.claude/skills/                       # 전부
+cp -r blog-auto/skills/blog-auto ~/.claude/skills/               # blog-auto만
+cp -r blog-auto/skills/nb-keyword blog-auto/skills/nb-post ~/.claude/skills/   # 골라서
 ```
 
 Windows PowerShell:
@@ -65,59 +149,46 @@ Copy-Item -Recurse blog-auto\skills\* "$HOME\.claude\skills\"          # 전부
 Copy-Item -Recurse blog-auto\skills\blog-auto "$HOME\.claude\skills\"   # blog-auto만
 ```
 
-Claude Code 플러그인으로 한 번에 넣을 수도 있다:
+플러그인으로 한 번에:
 
 ```
 /plugin marketplace add bruhcio/blog-auto
 /plugin install blog-auto
 ```
 
-**Claude 앱 (웹 · 데스크톱 · 모바일)**
-
-스킬 폴더 하나를 zip 하나로 묶어서 사용자 정의 > 스킬 > "+" > 스킬 업로드로 올린다.
-zip 안 맨 위에 `blog-auto/`(또는 `nb-post/` 등) 폴더가 있어야 한다. 코드 실행이 켜져 있어야
-스크립트가 돈다. 올린 스킬은 같은 계정의 모바일 앱에서도 쓸 수 있다.
+Claude 앱(웹, 데스크톱, 모바일): 스킬 폴더 하나를 zip 하나로 묶어 **사용자 정의 → 스킬 → "+" → 스킬 업로드**로 올립니다. zip을 열었을 때 맨 위에 `blog-auto/` 같은 폴더가 있어야 하고, 코드 실행이 켜져 있어야 스크립트가 돕니다. 한 번 올리면 같은 계정의 모바일 앱에서도 쓸 수 있습니다.
 
 ```bash
 cd blog-auto/skills && for d in *; do zip -r ../../$d.zip $d; done
 ```
 
-### 2. 학습 (처음 한 번)
+Claude 앱은 대화가 끝나면 파일이 남지 않습니다. 학습을 마치면 `/blog-auto 내보내기`로 내 전용 스킬 파일(`blog-<이름>.skill`)을 받아 따로 올려 두세요. 그 뒤로는 "블로그 글 써줘"만 해도 내 말투로 씁니다.
 
-```
-/blog-auto 학습
-```
+</details>
 
-평소 쓴 글 3~10편을 붙여 넣는다. 네이버 블로그 글을 전체 선택(Ctrl+A)해서 복사한 그대로
-주면 된다. 사진·인용구·링크 카드 흔적은 스크립트가 알아서 정리한다. 리뷰와 일상처럼
-종류가 여럿이면 섞어서 주고 어떤 종류인지 알려 준다.
+<details>
+<summary><b>blog-auto 명령</b></summary>
 
-Claude가 학습 결과를 보여 주고, 테스트 단락을 하나 써서 "이게 내 말투 같은지" 묻는다.
-
-### 3. 쓰기
-
-```
-/blog-auto 지난주에 산 만년필 리뷰 써줘
-```
-
-템플릿에 필요한 정보(가격, 쓴 기간, 좋았던 점, 단점)를 한 번에 묻고, 받은 것만으로 쓴다.
-모르는 값은 지어내지 않고 `{{직접 확인: 가격}}`으로 남긴다.
-
-## 명령
+<br>
 
 | 명령 | 하는 일 |
 | --- | --- |
-| `/blog-auto 학습` | 내 글로 말투·구조 프로필 만들기 |
-| `/blog-auto` + 쓸 글 | 프로필 말투로 새 글 |
+| `/blog-auto 학습` | 내 글로 말투와 구조 프로필 만들기 |
+| `/blog-auto` + 쓸 글 | 프로필 말투로 새 글 쓰기 |
 | `/blog-auto 사진` | 올린 사진을 글의 사진 자리에 번호로 짝짓기 |
-| `/blog-auto 점검` | 초안이 내 말투와 닮았는지 점수 |
+| `/blog-auto 점검` | 초안이 내 말투와 얼마나 닮았는지 점수 매기기 |
 | `/blog-auto 내보내기` | 학습 결과를 내 전용 스킬 파일로 묶기 (Claude 앱용) |
 
-nb 스킬은 `/nb-post`, `/nb-keyword`처럼 이름으로 부르거나, "키워드 뭐 쓰지", "블로그 점검해줘"처럼 말하면 된다.
+영어로 `learn`, `photos`, `check`, `export`라고 써도 됩니다.
 
-## 학습하면 나오는 것
+</details>
 
-`examples/`의 가상 글 3편으로 돌린 결과:
+<details>
+<summary><b>학습 결과 예시</b></summary>
+
+<br>
+
+`examples/`의 가상 글 3편으로 돌린 결과입니다.
 
 ```
 $ python3 scripts/learn.py 리뷰=review-1.txt 리뷰=review-2.txt 일상=story-1.txt
@@ -130,82 +201,56 @@ $ python3 scripts/learn.py 리뷰=review-1.txt 리뷰=review-2.txt 일상=story-
 - "써보면 확실히 편하다는 느낌?" — 2편
 - "디테일 포인트는 클립인데" — 2편
 - "우선 이 펜의 핵심은" — 2편
-- "이 정도면 만족" — 2편
-
-## 종류: 리뷰 (2편)
-- 사진 평균 3.5장 (최소 3, 최대 4)
-- 별점 줄 4개, 해시태그 0개
 ```
 
-이 숫자를 바탕으로 Claude가 `voice.md`(말투 규칙, 원문 예시 포함)와 종류별 템플릿
-(`[사진: ...]` 자리, ▶ 고정 문구 포함)을 만든다.
+Claude는 이 숫자로 `voice.md`(원문 예시를 붙인 말투 규칙)와 종류별 템플릿(사진 자리와 고정 문구 포함)을 만듭니다.
 
-## 점검
+</details>
 
-같은 프로필에 두 초안을 넣어 본 결과:
+<details>
+<summary><b>말투 점검 예시</b></summary>
+
+<br>
+
+같은 프로필에 초안 두 개를 넣어 본 결과입니다.
 
 ```
 $ python3 scripts/check.py draft-ai.md --profile report.json --category 리뷰
 
   어미       습니다체: 원글 0% / 초안 100%  예) 오늘은 파이롯트 카쿠노 만년필에 대해 알아보겠습니다.
-  이모티콘     원글엔 ㅋ가 1000자당 2.6번인데 초안엔 없다
-  물음표      원글은 문장의 8%에서 '~느낌?'처럼 물음표로 흐리는데 초안엔 없다
-  고정 문구    쓴 것 0 / 후보 4
-  상투어      원글에 없던 표현: 알아보겠습니다, 도움이 되셨, 활용하, 다양한, 완벽한, 또한, 결론적으로
+  이모티콘   원글엔 ㅋ가 1000자당 2.6번인데 초안엔 없다
+  물음표     원글은 문장의 8%에서 '~느낌?'처럼 물음표로 흐리는데 초안엔 없다
+  고정 문구  쓴 것 0 / 후보 4
+  상투어     원글에 없던 표현: 알아보겠습니다, 도움이 되셨, 활용하, 다양한, 완벽한, 또한, 결론적으로
   사진       사진 자리 1개. 이 종류 원글은 3~4장
   0점  다시 써야 한다
 
 $ python3 scripts/check.py draft-mine.md --profile report.json --category 리뷰
 
   어미       원글과 차이 6%p
-  고정 문구    쓴 것 3 / 후보 4
+  고정 문구  쓴 것 3 / 후보 4
   빈칸       2개 남음: 기간, 가격
   사진       사진 자리 3개 (원글 평균 3.5장)
   97점  내 말투에 가깝다
 ```
 
-상투어 목록은 **내 원글에 없던 것만** 짚는다. 평소에 "또한"을 쓰는 사람이면 걸리지 않는다.
+상투어는 내 원글에 한 번도 없던 표현만 짚습니다. 평소에 "또한"을 자주 쓰는 사람이면 걸리지 않습니다.
 
-## 네이버 블로그 운영 스킬 (nb-*)
+</details>
 
-blog-auto가 **내 말투로 쓰는 일**을 맡는다면, nb 스킬들은 **블로그를 굴리는 일**을 맡는다.
-따로 써도 되고, blog-auto로 학습한 프로필이 있으면 그 말투와 템플릿을 그대로 따라 쓴다.
+<details>
+<summary><b>nb 스킬의 도구</b></summary>
 
-| 스킬 | 하는 일 | 실제로 돌아가는 도구 |
+<br>
+
+| 스킬 | 도구 | 하는 일 |
 | --- | --- | --- |
-| `nb-keyword` | 검색광고 키워드도구 표로 키워드 후보 순위. 검색 의도와 글 각도 정리 | `keyword.py` — 월간 검색수, 모바일 비중, 검색수 ÷ 문서 수(기회 비율) |
-| `nb-post` | 키워드 하나로 글 한 편. 제목 후보 채점, 발행 전 점검 | `titlescore.py` — 제목 6항목 채점 / `postlint.py` — 키워드 위치·반복, 문단 길이, 사진 간격, 협찬 표시, 해시태그 |
-| `nb-review` | 맛집·제품·숙소·체험단 후기. 협찬 표시 규칙 | (nb-post의 `postlint.py --sponsored`) |
-| `nb-human` | 한국어 AI 문체 정리. 번역투·상투어 표시, 줄표·보이지 않는 문자 제거 | `humanize.py` / `detect.py` — 다섯 기준 채점 |
-| `nb-plan` | 한 주 발행 계획과 소통할 이웃 | |
-| `nb-neighbor` | 남의 글 댓글, 내 글 답글, 서로이웃 신청 메시지 | |
-| `nb-profile` | 블로그 홈 12개 항목 100점 점검, 깎인 곳부터 고친 안 | `rubric.json` |
-| `nb-repurpose` | 영상·인스타·노트 → 블로그 글 여러 편, 블로그 → 인스타 | |
-| `nb-audit` | 지난 글 조회수·체류시간 분석, 다음 4주에 쓸 것 | `audit.py` — 내 블로그 중앙값 대비 배수, 일평균, 체류시간 |
-
-### 이렇게 이어진다
-
-```
-nb-keyword ─┐                        ┌─ nb-post (제목 채점, 발행 전 점검)
-nb-plan ────┼─→ /blog-auto 쓰기 ─→ check.py ─┤
-            │   (내 말투 + 내 템플릿)         └─ nb-review (협찬 표시)
-            │
-nb-audit ←──┴── 발행 후 지난 글 분석 → 다음 계획·다음 학습에 반영
-```
-
-스킬끼리 주고받는 파일은 Claude Code에서 프로필 폴더 하나에 모인다:
-
-| 파일 (`~/.claude/blog-auto/<블로그>/`) | 쓰는 스킬 | 읽는 스킬 |
-| --- | --- | --- |
-| `voice.md`, `templates/`, `report.json` | blog-auto (학습) | blog-auto, nb 스킬 전부 |
-| `keywords.md` | nb-keyword | blog-auto, nb-post, nb-plan |
-| `plan.md` | nb-plan | blog-auto, nb-post |
-| `log.md` | nb-post, nb-audit | nb-plan |
-
-blog-auto 없이 nb 스킬만 쓸 때는 `templates/voice-manual.md`를 프로필 폴더에 `voice.md`로 복사해
-직접 채우면 된다.
-
-### 도구 예시
+| `nb-keyword` | `keyword.py` | 월간 검색수, 모바일 비중, 검색수 ÷ 문서 수(기회 비율) |
+| `nb-post` | `titlescore.py` | 제목 후보를 6항목으로 채점해 순위 매기기 |
+| `nb-post` | `postlint.py` | 키워드 위치와 반복, 문단 길이, 사진 간격, 협찬 표시, 해시태그 |
+| `nb-human` | `humanize.py`, `detect.py` | 줄표와 보이지 않는 문자 정리, 다섯 기준으로 채점 |
+| `nb-audit` | `audit.py` | 글마다 조회수를 내 블로그 중앙값과 비교, 일평균 조회수, 체류시간 |
+| `nb-profile` | `rubric.json` | 블로그 홈 12항목 100점 점검표 |
 
 ```
 $ python3 skills/nb-post/titlescore.py titles.txt --keyword "성수 카페"
@@ -213,101 +258,90 @@ $ python3 skills/nb-post/titlescore.py titles.txt --keyword "성수 카페"
 -> 100.0 좋음  성수 카페 아인슈페너 6,500원, 토요일 웨이팅 40분 후기
     71.5 보통  성수 카페 추천
           가장 약한 항목: 구체성 (0)
-          - 짧다(6자). 무엇을 알려 주는 글인지 한 덩어리 더 붙일 수 있다
     41.2 약함  오늘 다녀온 카페 이야기
           - 키워드 일부만 있다
-
-$ python3 skills/nb-post/postlint.py post.md --keyword "성수 카페"
-
-  FAIL '소정의 수수료를 받을 수 있음' 같은 조건부 표현이 있다. 공정위 지침상 명확한 표시로 보지 않는다
-  WARN 사진 자리가 하나도 없다
-  OK   제목에 키워드가 있다
 ```
 
-## 파일 구조
+</details>
+
+<details>
+<summary><b>스킬끼리 주고받는 파일</b></summary>
+
+<br>
+
+Claude Code에서는 학습 결과와 계획이 폴더 하나에 모이고, 스킬들이 같은 파일을 읽습니다.
+
+| 파일 (`~/.claude/blog-auto/<블로그>/`) | 쓰는 스킬 | 읽는 스킬 |
+| --- | --- | --- |
+| `voice.md`, `templates/`, `report.json` | blog-auto (학습) | 전부 |
+| `keywords.md` | nb-keyword | blog-auto, nb-post, nb-plan |
+| `plan.md` | nb-plan | blog-auto, nb-post |
+| `log.md` | nb-post, nb-audit | nb-plan |
+
+blog-auto 없이 nb 스킬만 쓸 때는 `templates/voice-manual.md`를 그 폴더에 `voice.md`로 복사해 직접 채우면 됩니다.
+
+</details>
+
+<details>
+<summary><b>저장소 구조</b></summary>
+
+<br>
 
 ```
 skills/
-├── blog-auto/                    말투 학습 + 쓰기 (메인)
+├── blog-auto/          말투 학습 + 쓰기 (메인)
 │   ├── SKILL.md
-│   ├── scripts/
-│   │   ├── naverclean.py         네이버 복사본 정리 (사진·인용구·링크 카드 복원)
-│   │   ├── learn.py              말투·구조 통계 → report.md / report.json
-│   │   └── check.py              초안 vs 프로필 점수
-│   ├── templates/                학습 전 기본 골격 (review, story, info)
-│   └── references/               voice.md 형식, 개인 스킬 내보내기 형식
-├── nb-keyword/   keyword.py
-├── nb-post/      titlescore.py, postlint.py
-├── nb-human/     humanize.py, detect.py, slop.json
-├── nb-audit/     audit.py
-├── nb-profile/   rubric.json
-└── nb-review/ nb-plan/ nb-neighbor/ nb-repurpose/   (지시문만)
-templates/voice-manual.md         nb 스킬만 쓸 때 직접 채우는 말투 질문지
-examples/                         README 예시에 쓴 가상 글
+│   ├── scripts/        naverclean.py, learn.py, check.py
+│   ├── templates/      학습 전 기본 골격 (review, story, info)
+│   └── references/     voice.md 형식, 개인 스킬 내보내기 형식
+├── nb-keyword/         keyword.py
+├── nb-post/            titlescore.py, postlint.py
+├── nb-human/           humanize.py, detect.py, slop.json
+├── nb-audit/           audit.py
+├── nb-profile/         rubric.json
+└── nb-review/ nb-plan/ nb-neighbor/ nb-repurpose/
+templates/voice-manual.md   nb 스킬만 쓸 때 채우는 말투 질문지
+examples/                   README 예시에 쓴 가상 글
 ```
 
-학습한 프로필은 Claude Code에서 `~/.claude/blog-auto/<블로그 이름>/`에 저장된다.
-Claude 앱은 대화가 끝나면 파일이 남지 않으니 `/blog-auto 내보내기`로 `blog-<이름>.skill`을
-받아 스킬로 추가하면 된다. 그러면 모바일에서도 "블로그 글 써줘"만 하면 내 말투로 쓴다.
+</details>
 
-## 자주 묻는 것
+<details>
+<summary><b>자주 묻는 것</b></summary>
 
-**사진도 넣어 주나?**
-사진은 직접 넣는다. 대신 글에 `[사진: 다이얼 정면, 자연광] (필수)`처럼 자리와 찍을 것을
-표시하고, 촬영 체크리스트를 준다. 사진을 먼저 올리면 어느 사진이 어느 자리에 들어갈지
-번호로 짝지어 준다.
+<br>
 
-**네이버 말고 다른 블로그도 되나?**
-된다. 붙여 넣기 흔적 정리는 네이버 스마트에디터 기준이지만, 학습과 점검은 텍스트면 다 된다.
+**사진도 넣어 주나요?**
+사진은 직접 넣습니다. 글에는 `[사진: 다이얼 정면, 자연광] (필수)`처럼 자리와 찍을 것이 표시되고, 촬영 목록도 따로 받습니다. 사진을 먼저 올리면 어느 사진이 어느 자리에 들어갈지 번호로 짝지어 줍니다.
 
-**글이 몇 편 있어야 하나?**
-3편부터 쓸 만하고 5편 이상이면 안정적이다. 종류별로 2편 이상이면 그 종류의 고정 문구를 잡는다.
+**네이버 말고 다른 블로그도 되나요?**
+됩니다. 붙여 넣기 흔적 정리는 네이버 스마트에디터에 맞춰져 있지만, 학습과 점검은 한국어 글이면 어디서 쓴 글이든 됩니다.
 
-**블로그에 자동으로 올려 주나?**
-아니다. 붙여 넣고 사진 넣고 발행하는 건 사람이 한다. 협찬 표시나 개인정보가 들어간 사진은
-사람이 확인하고 올리는 게 맞다고 봤다.
+**글이 몇 편 있어야 하나요?**
+3편부터 쓸 만하고 5편 이상이면 안정적입니다. 한 종류에 2편 이상 있으면 그 종류의 고정 문구까지 잡습니다.
 
-## 지키는 것
+**블로그에 자동으로 올려 주나요?**
+아니요. 네이버 블로그는 공식 글쓰기 API가 없고, 자동화 도구로 올린 글은 운영정책상 제한될 수 있습니다. 협찬 표시나 사진 속 개인정보는 사람이 확인하고 올리는 게 맞다고 봤습니다.
 
-- **지어내지 않는다.** 원문과 사용자가 준 정보에 없는 경험·숫자·가격은 쓰지 않는다
-- **본인 글로만 학습한다.** 다른 사람 블로그로 그 사람 말투를 흉내 내지 않는다
-- **협찬 표시.** 공정거래위원회 「추천·보증 등에 관한 표시·광고 심사지침」에 따라 블로그 협찬
-  글은 제목 또는 첫 부분에 표시하도록 하고, "소정의 수수료를 받을 수 있음" 같은 조건부
-  문구는 점검에서 걸러낸다
-- **점수는 규칙 점수다.** 외부 AI 탐지기 결과가 아니고, 사람이 읽어 보는 걸 대신하지 않는다
-- **네이버 공식 기준이 아닌 것은 아니라고 말한다.** 제목 점수, 글 길이·사진 간격 경고, 블로그 홈
-  점검표는 모바일 독자를 기준으로 잡은 경험칙이다. 상위 노출을 보장하지 않는다
-- 스크립트는 파이썬 표준 라이브러리만 쓰고 네트워크를 쓰지 않는다 (`keyword.py`의 xlsx 읽기만
-  openpyxl이 있을 때 쓴다)
-
-## 만든 계기
-
-[Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill)(MIT)의
-구성을 참고했다. 스킬마다 실제로 돌아가는 스크립트를 두고, 말투 파일을 여러 스킬이 같이 읽는
-방식이다. nb 스킬들은 그 인스타 스킬들을 네이버 블로그와 한국어에 맞게 새로 쓴 것이고,
-blog-auto의 말투 학습(`learn.py`), 말투 점검(`check.py`), 개인 스킬 내보내기는 이 저장소에서
-새로 만들었다. 코드와 지시문은 모두 새로 작성했다.
-
+</details>
 
 ## 출처 표기
 
-MIT 라이선스라서 누구나 쓰고, 고치고, 다시 배포할 수 있다. 대신 이 저장소의 코드나 문서를
-복사해서 쓸 때는 [LICENSE](LICENSE)의 저작권 표시(`Copyright (c) 2026 Jinho Yoon (bruhcio)`)를
-같이 넣어야 한다.
-
-고쳐서 공개하거나 글·영상에서 소개할 때는 한 줄 남겨 주면 고맙겠다:
+MIT 라이선스라 누구나 쓰고, 고치고, 다시 배포할 수 있습니다. 코드나 문서를 복사해 쓸 때는 [LICENSE](LICENSE)의 저작권 표시를 같이 넣어 주세요. 고쳐서 공개하거나 소개할 때 한 줄 남겨 주면 고맙겠습니다.
 
 ```
 blog-auto by bruhcio — https://github.com/bruhcio/blog-auto
 ```
 
-README에 배지로 달고 싶으면:
-
 ```markdown
 [![made with blog-auto](https://img.shields.io/badge/made%20with-blog--auto-DB2777?style=flat-square)](https://github.com/bruhcio/blog-auto)
 ```
 
-저장소 오른쪽의 "Cite this repository"에서 인용 정보를 바로 복사할 수도 있다 ([CITATION.cff](CITATION.cff)).
+저장소 페이지 오른쪽의 "Cite this repository"에서 인용 문구를 바로 복사할 수도 있습니다.
+
+## 만든 계기
+
+[Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill)(MIT)의 구성을 따랐습니다. 스킬마다 실제로 돌아가는 스크립트를 두고, 말투 파일 하나를 여러 스킬이 같이 읽는 방식입니다. nb 스킬은 그 인스타 스킬들을 네이버 블로그와 한국어에 맞게 다시 쓴 것이고, 말투 학습(`learn.py`), 말투 점검(`check.py`), 개인 스킬 내보내기는 이 저장소에서 새로 만들었습니다.
 
 ## 라이선스
 
