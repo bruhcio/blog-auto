@@ -10,6 +10,12 @@
 - 파일 하나에 글 하나. 네이버 글을 통째로 복사해 붙여 넣은 그대로 두면 된다
   (사진·인용구·링크 카드 흔적을 알아서 정리한다).
 - '종류=경로'로 주면 종류별로 글 구조(소제목 순서, 사진 수, 반복 문구)를 따로 뽑는다.
+  종류 이름은 리뷰 / 일상 / 후기 중 하나로 주는 걸 권한다 (blog-auto의 세 버전).
+- 글마다 첫 문단을 어떻게 여는지(대상 소개, 소개 생략, 이전 글 언급, 첫인상 …) 분류해서
+  종류별로 모은다.
+- 글이 일부만 들어온 것 같으면(끝이 끊김, 같은 종류 다른 글보다 많이 짧음, 다른 글에 있는
+  소제목이 없음) '학습 범위'에 적는다. 사용자가 알려 주면 --partial로 직접 표시한다:
+      python3 learn.py 리뷰=a.txt 리뷰=b.txt --partial b.txt:끝
 - 결과: report.md (사람이 읽는 요약), report.json (check.py가 읽는 값),
   cleaned/ (정리된 글 사본)
 
@@ -108,6 +114,38 @@ def mid_question(s):
     body = s.rstrip(" .!~")
     inner = body[:-1] if body.endswith("?") else body
     return "?" in inner or bool(re.search(r"(느낌|정도|랄까|같은데|인가|일까|건가)\?+$", body))
+
+
+# 첫 문단을 여는 방식. 위에서부터 먼저 맞는 것으로 정한다.
+OPENING_RULES = [
+    ("이전 글 언급", re.compile(r"(지난\s*(글|포스팅|번)|저번\s*(글|포스팅|에)|이전\s*(글|포스팅)|예전\s*(글|포스팅)|전\s*글|편에\s*이어|글에\s*이어|에\s*이어서|참고\s*(해|하)|링크\s*(걸|남)|\d+\s*편)")),
+    ("인사", re.compile(r"^(안녕|오랜만|반갑|하이|ㅎㅇ)")),
+    ("결론부터", re.compile(r"(결론부터|결론은|한\s*줄\s*요약|먼저\s*말하면|미리\s*말하면|요약하면)")),
+    ("첫인상", re.compile(r"(첫인상|첫눈|처음\s*(봤|보|받|열|만났|들어|가|먹|써|입|뿌|맡|신)|보자마자|받자마자|열자마자|들어가자마자|도착하자마자|먹자마자)")),
+    ("계기", re.compile(r"(계기|이유는|고민\s*끝|고민하다|사게\s*(된|됐)|들이게|들였|영입|질렀|지르|신청했|지원했|합격|붙었|당첨|초대)")),
+    ("날짜·상황부터", re.compile(r"^(오늘|어제|지난주|지난\s*주말|주말|이번\s*주|\d+월|\d+일|아침|저녁|퇴근|출근|요즘|최근)")),
+]
+
+
+def opening_of(lines):
+    """첫 문단(첫 본문 줄 1~2개)을 보고 여는 방식을 고른다. (방식, 예문)"""
+    first_head = next((l.strip()[3:] for l in lines if l.strip().startswith("## ")), "")
+    body = [l.strip() for l in body_lines(lines) if not is_label(l)][:2]
+    if not body:
+        return ("알 수 없음", "")
+    text = " ".join(body)
+    first = SENT_SPLIT.split(body[0])[0]
+    for name, rx in OPENING_RULES:
+        if rx.search(first) or (name in ("이전 글 언급", "첫인상") and rx.search(text)):
+            return (name, first[:60])
+    if first.rstrip(" .~").endswith("?"):
+        return ("질문", first[:60])
+    head_word = re.split(r"[\s(（]", first_head)[0] if first_head else ""
+    if re.match(r"^\S+(은|는|이란|란)\s", first) and (
+            (head_word and first.startswith(head_word[:2])) or
+            re.search(r"(브랜드|회사|곳|가게|매장|행사|박람회|모임|프로그램|대회|제품|모델|라인)", first)):
+        return ("대상 소개", first[:60])
+    return ("소개 생략(바로 본론)", first[:60])
 
 
 def ngrams(words, n):
@@ -239,10 +277,70 @@ def structure(posts):
         "별점 줄 수": stars,
         "'항목 : 값' 줄 상위": spec_keys.most_common(20),
         "해시태그 수": tags,
+        "여는 방식(글별)": [list(opening_of(lines)) + [nm] for _, nm, lines in posts],
     }
 
 
-def fmt_md(name, overall, by_cat, files):
+CUT_START = re.compile(r"^(그리고|그래서|근데|그런데|하지만|그러다|그러니까|또|아무튼|암튼|무튼|그래도)\b")
+
+
+def coverage(posts, declared):
+    """글마다 일부만 들어왔을 가능성을 본다. declared: {파일이름: 부분} (사용자가 알려 준 것)
+    돌려주는 값: {"글별": [...], "학습 안 된 부분": [...]}"""
+    by_cat = defaultdict(list)
+    for i, (cat, name, lines) in enumerate(posts):
+        by_cat[cat].append(i)
+    notes = []
+    for i, (cat, name, lines) in enumerate(posts):
+        bl = [l.strip() for l in body_lines(lines)]
+        why = []
+        if name in declared:
+            why.append(("사용자 표시", declared[name]))
+        if bl:
+            last = bl[-1]
+            if ending_of(last) == "이어지는 줄(는데/고/서로 끊김)" and not last.endswith(("...", "…")):
+                why.append(("끝", "마지막 줄이 '%s'에서 끊김" % last[-15:]))
+            if CUT_START.match(bl[0]):
+                why.append(("앞", "첫 줄이 '%s'로 시작 (앞에 내용이 더 있었을 수 있음)" % bl[0][:10]))
+        else:
+            why.append(("전체", "본문이 없음"))
+        mates = [j for j in by_cat[cat] if j != i]
+        if mates:
+            size = len(re.sub(r"\s", "", "\n".join(bl)))
+            others = sorted(len(re.sub(r"\s", "", "\n".join(body_lines(posts[j][2])))) for j in mates)
+            med = others[len(others) // 2]
+            if med and size < med * 0.5:
+                why.append(("분량", "같은 종류 다른 글의 %d%% 길이 (%d자 / %d자)" % (size * 100 // med, size, med)))
+            heads = [l.strip()[3:] for l in lines if l.strip().startswith("## ")]
+            # 같은 종류 다른 글 전부에 있는데 이 글에만 없는 소제목. 위치로 앞/중간/끝을 짐작한다
+            # 소제목 수가 같은 종류 다른 글보다 적을 때만 본다 (제품 이름 소제목이 겹쳐서 생기는 오탐 막기)
+            counts = sorted(sum(1 for l in posts[j][2] if l.strip().startswith("## ")) for j in mates)
+            common = set() if len(heads) >= counts[len(counts) // 2] else None
+            for j in (mates if common is None else []):
+                hs = [l.strip()[3:] for l in posts[j][2] if l.strip().startswith("## ")]
+                common = set(hs) if common is None else common & set(hs)
+            for h in sorted(common or []):
+                if h in heads:
+                    continue
+                ref = [l.strip()[3:] for l in posts[mates[0]][2] if l.strip().startswith("## ")]
+                where = ref.index(h) / max(1, len(ref) - 1) if len(ref) > 1 else 0.5
+                part = "앞" if where < 0.34 else ("끝" if where > 0.66 else "중간")
+                why.append((part, "다른 글에 다 있는 소제목 '%s'가 없음" % h))
+        notes.append({"종류": cat, "글": name, "의심": why})
+    # 한 종류의 글이 모두 같은 부분을 놓쳤으면 그 부분은 학습되지 않은 것
+    missing = []
+    for cat, idxs in by_cat.items():
+        parts = None
+        for i in idxs:
+            p = {w[0] for w in notes[i]["의심"] if w[0] in ("앞", "중간", "끝", "전체")}
+            p |= {d for w in notes[i]["의심"] if w[0] == "사용자 표시" for d in [w[1]]}
+            parts = p if parts is None else parts & p
+        for p in sorted(parts or []):
+            missing.append({"종류": cat, "부분": p})
+    return {"글별": notes, "학습 안 된 부분": missing}
+
+
+def fmt_md(name, overall, by_cat, files, cov=None):
     L = ["# 말투 학습 결과 — %s" % name, ""]
     L.append("글 %d편: %s" % (len(files), ", ".join("%s(%s)" % (os.path.basename(f), c) for c, f in files)))
     L.append("")
@@ -282,6 +380,26 @@ def fmt_md(name, overall, by_cat, files):
             if o:
                 L.append("- 글 %d 인용구 소제목: %s" % (i + 1, " / ".join(o)))
         L.append("- 이 종류의 반복 표현: " + ", ".join("\"%s\"" % g for g, _ in ov["반복 표현(글 2편 이상)"][:10]))
+        L.append("- 글 여는 방식:")
+        for kind, ex, nm in st["여는 방식(글별)"]:
+            L.append("  - %s — %s: \"%s\"" % (kind, nm, ex))
+    if cov:
+        L.append("")
+        L.append("## 학습 범위")
+        L.append("")
+        flagged = [n for n in cov["글별"] if n["의심"]]
+        if not flagged:
+            L.append("일부만 들어온 것으로 보이는 글은 없다.")
+        for n in flagged:
+            L.append("- %s (%s): " % (n["글"], n["종류"]) + "; ".join("[%s] %s" % w for w in n["의심"]))
+        if cov["학습 안 된 부분"]:
+            L.append("")
+            L.append("학습 안 된 부분 (이 부분 템플릿은 만들지 않는다):")
+            for m in cov["학습 안 된 부분"]:
+                L.append("- %s: %s" % (m["종류"], m["부분"]))
+        elif flagged:
+            L.append("")
+            L.append("같은 종류의 다른 글이 빠진 부분을 채우고 있어서 템플릿은 만들 수 있다. 의심 표시가 맞는지 사용자에게 확인한다.")
     L.append("")
     L.append("> 숫자는 이 글들 안에서만 센 값이다. 글이 적을수록 우연이 섞인다. 3편 이상이면 쓸 만하고 5편 이상이면 안정적이다.")
     return "\n".join(L)
@@ -292,6 +410,8 @@ def main(argv=None):
     ap.add_argument("posts", nargs="+", help="[종류=]파일경로")
     ap.add_argument("--out", default="profile", help="결과 폴더 (기본: profile)")
     ap.add_argument("--name", default="내 블로그")
+    ap.add_argument("--partial", action="append", default=[], metavar="파일:부분",
+                    help="일부만 들어온 글 표시. 부분은 앞 / 중간 / 끝 (예: b.txt:끝). 여러 번 줄 수 있다")
     a = ap.parse_args(argv)
 
     files = []
@@ -317,11 +437,16 @@ def main(argv=None):
         sub = [p for p in posts if p[0] == cat]
         by_cat[cat] = {"voice": analyze(sub), "structure": structure(sub)}
 
-    report = {"name": a.name, "overall": overall, "categories": by_cat,
+    declared = {}
+    for x in a.partial:
+        f, _, part = x.rpartition(":")
+        declared[os.path.basename(f or x)] = part or "일부"
+    cov = coverage(posts, declared)
+    report = {"name": a.name, "overall": overall, "categories": by_cat, "coverage": cov,
               "files": [{"category": c, "file": os.path.basename(f)} for c, f in files]}
     with open(os.path.join(a.out, "report.json"), "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=1)
-    md = fmt_md(a.name, overall, by_cat, files)
+    md = fmt_md(a.name, overall, by_cat, files, cov)
     with open(os.path.join(a.out, "report.md"), "w", encoding="utf-8") as f:
         f.write(md + "\n")
     print(md)

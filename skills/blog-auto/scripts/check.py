@@ -6,6 +6,7 @@
     python3 check.py draft.md --profile profile/report.json
     python3 check.py draft.md --profile profile/report.json --category 시계
     python3 check.py draft.md --profile profile/report.json --sponsored
+    python3 check.py draft.md --profile profile/report.json --notes notes.txt
 
 보는 것
 - 어미 비율 (예: 원글은 '~다' 50%, '~습니다' 0%인데 초안에 '~습니다'가 있으면 표시)
@@ -14,6 +15,10 @@
 - 내 글에 없던 AI 상투어 (활용하다, 또한, 알아보겠습니다 …)
 - 남은 {{빈칸}}, 사진 자리 수
 - 협찬 표시 (블로그 글은 제목 또는 첫 부분에. '소정의 수수료를 받을 수 있음' 같은 조건부 표현은 FAIL)
+- 글 여는 방식이 학습한 방식 중 하나인지
+- 직접 경험 문장(써 보니, 먹어 보니, 가 보니 …). --notes로 사용자가 준 메모를 넘기면
+  메모에 근거가 없는 경험 문장을 짚는다
+- 어미 비율 차이가 --ending-warn(기본 15%p) 이상이면 점수가 80점을 넘어도 경고한다
 
 점수는 이 규칙으로만 계산한다. 사람이 읽어 보는 걸 대신하지 않는다.
 """
@@ -24,10 +29,20 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from learn import CLICHES, analyze, ending_of, is_label, sentences_of  # noqa: E402
+from learn import CLICHES, analyze, ending_of, is_label, opening_of, sentences_of  # noqa: E402
 from naverclean import body_lines, clean  # noqa: E402
 
 DISCLOSE = re.compile(r"(협찬|광고|원고료|체험단|제공받|지원받|대가를\s*받|수수료를\s*받|파트너스|#광고|#협찬)")
+# 직접 해 본 사람만 쓸 수 있는 감상 (사용, 착용, 시식, 참여, 방문, 대화)
+EXPERIENCE = re.compile(
+    r"(써\s*보|써봤|써보니|사용해\s*보|사용해보|쓰다\s*보니|쓰면서|차\s*보|차봤|착용|입어\s*보|입어봤|신어\s*보|발라\s*보|뿌려\s*보|뿌려봤|"
+    r"먹어\s*보|먹어봤|먹어보니|마셔\s*보|마셔봤|맛이|맛은|식감|향이|향은|잔향|발향|착용감|그립감|손맛|"
+    r"가\s*보니|가봤|가보니|들어가\s*보니|방문해\s*보|직접\s*가|다녀와\s*보니|"
+    r"참여해\s*보|참여해보|참여하면서|해\s*보니|해보니|들어\s*보니|들어보니|"
+    r"이야기해\s*보|얘기해\s*보|물어\s*보니|물어보니|대화해\s*보|말해\s*보니|만나\s*보니|"
+    r"느껴졌|느낌이|손에\s*쥐|들어\s*보면|체감)"
+)
+STOP = set("그리고 그래서 근데 진짜 정말 너무 조금 약간 생각보다 확실히 이거 이건 그냥 나는 내가 제가 이번 오늘".split())
 VAGUE = re.compile(r"(수수료를\s*(제공|지급)?\s*받을\s*수|수수료가\s*(지급|발생)될\s*수|대가를\s*받을\s*수(도)?\s*있)")
 
 
@@ -37,6 +52,9 @@ def main(argv=None):
     ap.add_argument("--profile", required=True, help="learn.py가 만든 report.json")
     ap.add_argument("--category", help="비교할 종류 (learn.py에서 준 이름)")
     ap.add_argument("--sponsored", action="store_true", help="협찬·광고·제휴 글이면 켠다")
+    ap.add_argument("--notes", help="사용자가 준 경험 메모 파일. 경험 문장이 여기에 근거가 있는지 본다")
+    ap.add_argument("--ending-warn", type=float, default=15.0,
+                    help="어미 비율 차이(%%p)가 이 값 이상이면 점수와 상관없이 경고 (기본 15)")
     a = ap.parse_args(argv)
 
     prof = json.load(open(a.profile, encoding="utf-8"))
@@ -117,7 +135,46 @@ def main(argv=None):
         else:
             out.append(("사진", "사진 자리 %d개 (원글 평균 %s장)" % (nphoto, avg)))
 
-    # 6. 협찬 표시
+    # 6. 글 여는 방식
+    kinds = []
+    if struct and struct.get("여는 방식(글별)"):
+        kinds = [k for k, _, _ in struct["여는 방식(글별)"]]
+    elif not cat:
+        for c in prof["categories"].values():
+            kinds += [k for k, _, _ in c["structure"].get("여는 방식(글별)", [])]
+    mine, ex = opening_of(lines)
+    if kinds:
+        known = ", ".join(sorted(set(kinds)))
+        if mine in kinds:
+            out.append(("여는 방식", "%s (학습한 방식: %s)" % (mine, known)))
+        else:
+            out.append(("여는 방식", "%s — 학습한 글에 없던 방식. 학습한 방식: %s  첫 문장) %s" % (mine, known, ex[:30])))
+
+    # 7. 직접 경험 문장
+    exp = [x for x in sents if EXPERIENCE.search(x) and "{{" not in x]
+    if exp:
+        if a.notes:
+            memo = re.sub(r"\s+", " ", open(a.notes, encoding="utf-8").read())
+            def grounded(x):
+                words = [re.sub(r"(은|는|이|가|을|를|도|에|에서|으로|로|랑|과|와|만|까지|보다|이라|라)$", "", w)
+                         for w in re.findall(r"[가-힣A-Za-z0-9]{2,}", x)]
+                words = [w for w in words if len(w) >= 2 and w not in STOP and not EXPERIENCE.search(w)]
+                return any(w in memo for w in words)
+            loose = [x for x in exp if not grounded(x)]
+            if loose:
+                score -= min(15, 5 * len(loose))
+                out.append(("직접 경험", "메모에 근거가 없는 경험 문장 %d개. {{직접 확인}}으로 바꾼다  예) %s" % (
+                    len(loose), " | ".join(x[:30] for x in loose[:3]))))
+            else:
+                out.append(("직접 경험", "경험 문장 %d개, 모두 메모에 근거 있음" % len(exp)))
+        else:
+            out.append(("직접 경험", "경험 문장 %d개. 사용자가 준 내용인지 확인 (--notes로 메모를 주면 대조)  예) %s" % (
+                len(exp), " | ".join(x[:30] for x in exp[:3]))))
+    nconfirm = len(re.findall(r"\{\{\s*(직접 확인|추측 확인)", raw))
+    if nconfirm:
+        out.append(("확인 칸", "직접 확인·추측 확인 칸 %d개" % nconfirm))
+
+    # 8. 협찬 표시
     head = raw.strip()[:250]
     if VAGUE.search(raw):
         score -= 20
@@ -128,12 +185,23 @@ def main(argv=None):
 
     score = max(0, round(score))
     verdict = "내 말투에 가깝다" if score >= 80 else ("고칠 곳이 있다" if score >= 60 else "다시 써야 한다")
+    warn = []
+    if tv >= a.ending_warn:
+        warn.append("어미 비율이 원글과 %.0f%%p 다르다 (기준 %.0f%%p). 점수와 상관없이 어미를 다시 맞춘다" % (tv, a.ending_warn))
+    for k in keys:
+        r, dd = re_.get(k, 0), de_.get(k, 0)
+        if abs(r - dd) >= max(20, a.ending_warn + 5):
+            warn.append("%s: 원글 %.0f%% / 초안 %.0f%%" % (k, r, dd))
+    if warn and score >= 80:
+        verdict = "점수는 넘었지만 어미를 고쳐야 한다"
     print("말투 점검  ·  %s%s" % (prof.get("name", ""), (" · " + cat) if cat else ""))
     print("=" * 72)
     for k, v in out:
         print("  %-8s %s" % (k, v))
     print("-" * 72)
     print("  %d점  %s" % (score, verdict))
+    for w in warn:
+        print("  경고  " + w)
     print("  참고: 학습한 글 안에서 센 값과 비교한 규칙 점수다.")
 
 
